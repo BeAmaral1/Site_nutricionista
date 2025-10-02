@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel de Customização - Site Nutricionista</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="admin-styles.css">
+</head>
+<body>
+    <!-- Sidebar Toggle Button -->
+    <button class="sidebar-toggle" onclick="toggleSidebar()" aria-label="Toggle Sidebar">
+        <i class="fas fa-bars"></i>
+    </button>
+    
+    <!-- Sidebar Overlay -->
+    <div class="sidebar-overlay" onclick="closeSidebar()"></div>
+    
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar" id="adminSidebar">
+            <div class="admin-logo">
+                <i class="fas fa-cogs"></i>
+                <h2>Customizador</h2>
+            </div>
+            
+            <nav class="admin-nav">
+                <ul>
+                    <li class="nav-item active" data-section="colors">
+                        <i class="fas fa-palette"></i>
+                        <span>Cores & Tema</span>
+                    </li>
+                    <li class="nav-item" data-section="content">
+                        <i class="fas fa-edit"></i>
+                        <span>Conteúdo</span>
+                    </li>
+                    <li class="nav-item" data-section="images">
+                        <i class="fas fa-images"></i>
+                        <span>Imagens</span>
+                    </li>
+                    <li class="nav-item" data-section="layout">
+                        <i class="fas fa-th-large"></i>
+                        <span>Layout</span>
+                    </li>
+                    <li class="nav-item" data-section="seo">
+                        <i class="fas fa-search"></i>
+                        <span>SEO</span>
+                    </li>
+                    <li class="nav-item" data-section="export">
+                        <i class="fas fa-download"></i>
+                        <span>Exportar</span>
+                    </li>
+                </ul>
+            </nav>
+            
+            <div class="admin-actions">
+                <button class="btn-preview" onclick="previewSite()">
+                    <i class="fas fa-eye"></i>
+                    Visualizar Site
+                </button>
+                <button class="btn-save" onclick="saveChanges()">
+                    <i class="fas fa-save"></i>
+                    Salvar Alterações
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <header class="admin-header">
+                <h1>Customização do Site</h1>
+                <div class="header-actions">
+                    <button class="btn-reset" onclick="resetToDefault()">
+                        <i class="fas fa-undo"></i>
+                        Restaurar Padrão
+                    </button>
+                    <button class="btn-help" onclick="showHelp()">
+                        <i class="fas fa-question-circle"></i>
+                        Ajuda
+                    </button>
+                </div>
+            </header>
+
+            <!-- Colors & Theme Section -->
+            <section id="colors-section" class="admin-section active">
+                <div class="section-header">
+                    <h2><i class="fas fa-palette"></i> Cores & Tema</h2>
+                    <p>Personalize as cores principais do seu site</p>
+                </div>
+                
+                <div class="customization-grid">
+                    <div class="custom-card">
+                        <h3>Cores Principais</h3>
+                        <div class="color-inputs">
+                            <div class="color-input-group">
+                                <label for="primary-color">Cor Primária</label>
+                                <div class="color-picker">
+                                    <input type="color" id="primary-color" value="#4CAF50">
+                                    <input type="text" id="primary-hex" value="#4CAF50" placeholder="#4CAF50">
+                                </div>
+                            </div>
+                            <div class="color-input-group">
+                                <label for="secondary-color">Cor Secundária</label>
+                                <div class="color-picker">
+                                    <input type="color" id="secondary-color" value="#FFC107">
+                                    <input type="text" id="secondary-hex" value="#FFC107" placeholder="#FFC107">
+                                </div>
+                            </div>
+                            <div class="color-input-group">
+                                <label for="accent-color">Cor de Destaque</label>
+                                <div class="color-picker">
+                                    <input type="color" id="accent-color" value="#FF5722">
+                                    <input type="text" id="accent-hex" value="#FF5722" placeholder="#FF5722">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="custom-card">
+                        <h3>Paletas Pré-definidas</h3>
+                        <div class="color-presets">
+                            <div class="preset-item" data-preset="green">
+                                <div class="preset-colors">
+                                    <span style="background: #4CAF50"></span>
+                                    <span style="background: #FFC107"></span>
+                                    <span style="background: #FF5722"></span>
+                                </div>
+                                <span>Verde Natural</span>
+                            </div>
+                            <div class="preset-item" data-preset="blue">
+                                <div class="preset-colors">
+                                    <span style="background: #2196F3"></span>
+                                    <span style="background: #00BCD4"></span>
+                                    <span style="background: #FF9800"></span>
+                                </div>
+                                <span>Azul Profissional</span>
+                            </div>
+                            <div class="preset-item" data-preset="purple">
+                                <div class="preset-colors">
+                                    <span style="background: #9C27B0"></span>
+                                    <span style="background: #E91E63"></span>
+                                    <span style="background: #FF5722"></span>
+                                </div>
+                                <span>Roxo Moderno</span>
+                            </div>
+                            <div class="preset-item" data-preset="orange">
+                                <div class="preset-colors">
+                                    <span style="background: #FF9800"></span>
+                                    <span style="background: #4CAF50"></span>
+                                    <span style="background: #2196F3"></span>
+                                </div>
+                                <span>Laranja Vibrante</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="custom-card">
+                        <h3>Tema Escuro</h3>
+                        <div class="theme-toggle">
+                            <label class="switch">
+                                <input type="checkbox" id="dark-theme-toggle">
+                                <span class="slider"></span>
+                            </label>
+                            <span>Ativar tema escuro por padrão</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Content Section -->
+            <section id="content-section" class="admin-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-edit"></i> Conteúdo</h2>
+                    <p>Edite textos e informações do site</p>
+                </div>
+                
+                <div class="customization-grid">
+                    <div class="custom-card">
+                        <h3>Informações Profissionais</h3>
+                        <div class="form-group">
+                            <label for="doctor-name">Nome do Profissional</label>
+                            <input type="text" id="doctor-name" value="Dra. Ana Silva" placeholder="Ex: Dr. João Santos">
+                        </div>
+                        <div class="form-group">
+                            <label for="doctor-title">Título/Especialização</label>
+                            <input type="text" id="doctor-title" value="Nutricionista Clínica" placeholder="Ex: Nutricionista Esportiva">
+                        </div>
+                        <div class="form-group">
+                            <label for="doctor-crn">CRN</label>
+                            <input type="text" id="doctor-crn" value="CRN-3 12345" placeholder="Ex: CRN-3 12345">
+                        </div>
+                        <div class="form-group">
+                            <label for="doctor-bio">Biografia</label>
+                            <textarea id="doctor-bio" rows="4" placeholder="Conte um pouco sobre sua experiência e formação...">Nutricionista formada pela USP com mais de 10 anos de experiência em nutrição clínica e esportiva. Especialista em emagrecimento saudável e reeducação alimentar.</textarea>
+                        </div>
+                    </div>
+
+                    <div class="custom-card">
+                        <h3>Contato</h3>
+                        <div class="form-group">
+                            <label for="contact-phone">Telefone</label>
+                            <input type="tel" id="contact-phone" value="(11) 99999-9999" placeholder="(11) 99999-9999">
+                        </div>
+                        <div class="form-group">
+                            <label for="contact-email">Email</label>
+                            <input type="email" id="contact-email" value="contato@draanasilva.com" placeholder="contato@seusite.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="contact-address">Endereço</label>
+                            <input type="text" id="contact-address" value="Rua das Flores, 123, São Paulo - SP" placeholder="Rua, número, cidade - estado">
+                        </div>
+                        <div class="form-group">
+                            <label for="whatsapp-number">WhatsApp</label>
+                            <input type="tel" id="whatsapp-number" value="5511999999999" placeholder="5511999999999">
+                        </div>
+                    </div>
+
+                    <div class="custom-card">
+                        <h3>Redes Sociais</h3>
+                        <div class="form-group">
+                            <label for="instagram-url">Instagram</label>
+                            <input type="url" id="instagram-url" value="" placeholder="https://instagram.com/seuusuario">
+                        </div>
+                        <div class="form-group">
+                            <label for="facebook-url">Facebook</label>
+                            <input type="url" id="facebook-url" value="" placeholder="https://facebook.com/suapagina">
+                        </div>
+                        <div class="form-group">
+                            <label for="linkedin-url">LinkedIn</label>
+                            <input type="url" id="linkedin-url" value="" placeholder="https://linkedin.com/in/seuusuario">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Images Section -->
+            <section id="images-section" class="admin-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-images"></i> Imagens</h2>
+                    <p>Personalize as imagens do seu site</p>
+                </div>
+                
+                <div class="customization-grid">
+                    <div class="custom-card">
+                        <h3>Logo</h3>
+                        <div class="image-upload">
+                            <div class="upload-area" id="logo-upload">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <p>Clique para fazer upload do logo</p>
+                                <small>Recomendado: 200x80px, PNG com fundo transparente</small>
+                            </div>
+                            <input type="file" id="logo-file" accept="image/*" style="display: none;">
+                        </div>
+                    </div>
+
+                    <div class="custom-card">
+                        <h3>Foto do Profissional</h3>
+                        <div class="image-upload">
+                            <div class="upload-area" id="profile-upload">
+                                <i class="fas fa-user-circle"></i>
+                                <p>Clique para fazer upload da foto</p>
+                                <small>Recomendado: 400x400px, formato quadrado</small>
+                            </div>
+                            <input type="file" id="profile-file" accept="image/*" style="display: none;">
+                        </div>
+                    </div>
+
+                    <div class="custom-card">
+                        <h3>Imagem de Fundo Hero</h3>
+                        <div class="image-upload">
+                            <div class="upload-area" id="hero-upload">
+                                <i class="fas fa-image"></i>
+                                <p>Clique para fazer upload da imagem</p>
+                                <small>Recomendado: 1920x1080px, alta qualidade</small>
+                            </div>
+                            <input type="file" id="hero-file" accept="image/*" style="display: none;">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Layout Section -->
+            <section id="layout-section" class="admin-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-th-large"></i> Layout</h2>
+                    <p>Configure o layout e seções do site</p>
+                </div>
+                
+                <div class="customization-grid">
+                    <div class="custom-card">
+                        <h3>Seções Ativas</h3>
+                        <div class="section-toggles">
+                            <label class="toggle-item">
+                                <input type="checkbox" checked data-section="hero">
+                                <span>Seção Principal (Hero)</span>
+                            </label>
+                            <label class="toggle-item">
+                                <input type="checkbox" checked data-section="about">
+                                <span>Sobre</span>
+                            </label>
+                            <label class="toggle-item">
+                                <input type="checkbox" checked data-section="services">
+                                <span>Serviços</span>
+                            </label>
+                            <label class="toggle-item">
+                                <input type="checkbox" checked data-section="testimonials">
+                                <span>Depoimentos</span>
+                            </label>
+                            <label class="toggle-item">
+                                <input type="checkbox" checked data-section="blog">
+                                <span>Blog</span>
+                            </label>
+                            <label class="toggle-item">
+                                <input type="checkbox" checked data-section="bmi">
+                                <span>Calculadora IMC</span>
+                            </label>
+                            <label class="toggle-item">
+                                <input type="checkbox" checked data-section="gallery">
+                                <span>Galeria</span>
+                            </label>
+                            <label class="toggle-item">
+                                <input type="checkbox" checked data-section="recipes">
+                                <span>Receitas</span>
+                            </label>
+                            <label class="toggle-item">
+                                <input type="checkbox" checked data-section="faq">
+                                <span>FAQ</span>
+                            </label>
+                            <label class="toggle-item">
+                                <input type="checkbox" checked data-section="contact">
+                                <span>Contato</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="custom-card">
+                        <h3>Funcionalidades</h3>
+                        <div class="feature-toggles">
+                            <label class="toggle-item">
+                                <input type="checkbox" checked data-feature="chatbot">
+                                <span>Chatbot</span>
+                            </label>
+                            <label class="toggle-item">
+                                <input type="checkbox" checked data-feature="whatsapp">
+                                <span>Botão WhatsApp</span>
+                            </label>
+                            <label class="toggle-item">
+                                <input type="checkbox" checked data-feature="theme-toggle">
+                                <span>Alternador de Tema</span>
+                            </label>
+                            <label class="toggle-item">
+                                <input type="checkbox" checked data-feature="back-to-top">
+                                <span>Voltar ao Topo</span>
+                            </label>
+                            <label class="toggle-item">
+                                <input type="checkbox" checked data-feature="loading">
+                                <span>Tela de Carregamento</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SEO Section -->
+            <section id="seo-section" class="admin-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-search"></i> SEO</h2>
+                    <p>Otimize seu site para mecanismos de busca</p>
+                </div>
+                
+                <div class="customization-grid">
+                    <div class="custom-card">
+                        <h3>Meta Tags</h3>
+                        <div class="form-group">
+                            <label for="site-title">Título do Site</label>
+                            <input type="text" id="site-title" value="Dra. Ana Silva - Nutricionista" placeholder="Título que aparece na aba do navegador">
+                        </div>
+                        <div class="form-group">
+                            <label for="site-description">Descrição</label>
+                            <textarea id="site-description" rows="3" placeholder="Descrição do site para Google (máx. 160 caracteres)">Nutricionista especializada em emagrecimento saudável e reeducação alimentar. Agende sua consulta online ou presencial.</textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="site-keywords">Palavras-chave</label>
+                            <input type="text" id="site-keywords" value="nutricionista, emagrecimento, dieta, alimentação saudável" placeholder="Separadas por vírgula">
+                        </div>
+                    </div>
+
+                    <div class="custom-card">
+                        <h3>Dados Estruturados</h3>
+                        <div class="form-group">
+                            <label for="business-type">Tipo de Negócio</label>
+                            <select id="business-type">
+                                <option value="Nutritionist">Nutricionista</option>
+                                <option value="Clinic">Clínica</option>
+                                <option value="Hospital">Hospital</option>
+                                <option value="MedicalOrganization">Organização Médica</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="business-hours">Horário de Funcionamento</label>
+                            <input type="text" id="business-hours" value="Mo-Fr 08:00-18:00, Sa 08:00-12:00" placeholder="Ex: Mo-Fr 08:00-18:00">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Export Section -->
+            <section id="export-section" class="admin-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-download"></i> Exportar</h2>
+                    <p>Baixe seu site personalizado</p>
+                </div>
+                
+                <div class="customization-grid">
+                    <div class="custom-card">
+                        <h3>Opções de Exportação</h3>
+                        <div class="export-options">
+                            <button class="export-btn" onclick="exportHTML()">
+                                <i class="fas fa-code"></i>
+                                <span>Baixar HTML/CSS/JS</span>
+                                <small>Arquivos prontos para hospedagem</small>
+                            </button>
+                            <button class="export-btn" onclick="exportWordPress()">
+                                <i class="fab fa-wordpress"></i>
+                                <span>Tema WordPress</span>
+                                <small>Compatível com WordPress</small>
+                            </button>
+                            <button class="export-btn" onclick="exportConfig()">
+                                <i class="fas fa-cog"></i>
+                                <span>Configurações</span>
+                                <small>Backup das personalizações</small>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="custom-card">
+                        <h3>Instruções de Instalação</h3>
+                        <div class="instructions">
+                            <ol>
+                                <li>Baixe os arquivos usando o botão acima</li>
+                                <li>Faça upload para seu servidor de hospedagem</li>
+                                <li>Configure o domínio para apontar para a pasta</li>
+                                <li>Seu site estará online!</li>
+                            </ol>
+                            <p><strong>Precisa de ajuda?</strong> Entre em contato conosco para suporte técnico.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Preview Modal -->
+    <div id="preview-modal" class="modal">
+        <div class="modal-content preview-content">
+            <div class="modal-header">
+                <h3>Visualização do Site</h3>
+                <span class="close" onclick="closePreview()">&times;</span>
+            </div>
+            <iframe id="preview-frame" src="index.html"></iframe>
+        </div>
+    </div>
+
+    <script src="admin-script.js"></script>
+</body>
+</html>

@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Área do Cliente - Dra. Ana Silva</title>
+    
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#4CAF50">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="NutriApp">
+    <meta name="description" content="Área exclusiva para clientes - Acompanhe seu progresso nutricional">
+    
+    <!-- PWA Icons -->
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icons/icon-192x192.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="icons/icon-16x16.png">
+    
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="client-area-styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <i class="fas fa-leaf"></i>
+                    <span>Dra. Ana Silva</span>
+                </div>
+                <div class="nav-actions">
+                    <a href="index.html" class="btn-back">
+                        <i class="fas fa-arrow-left"></i> Voltar ao Site
+                    </a>
+                    <button id="themeToggle" class="theme-toggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Login Section -->
+        <section id="loginSection" class="auth-section">
+            <div class="auth-container">
+                <div class="auth-card">
+                    <div class="auth-header">
+                        <h1><i class="fas fa-user-circle"></i> Área do Cliente</h1>
+                        <p>Acesse sua conta para acompanhar seu progresso nutricional</p>
+                    </div>
+                    
+                    <div class="auth-tabs">
+                        <button class="tab-btn active" onclick="switchTab('login')">Entrar</button>
+                        <button class="tab-btn" onclick="switchTab('register')">Cadastrar</button>
+                        <button class="tab-btn" onclick="switchTab('forgot')">Esqueci a Senha</button>
+                    </div>
+
+                    <!-- Login Form -->
+                    <form id="loginForm" class="auth-form active">
+                        <div class="form-group">
+                            <label for="loginEmail">Email</label>
+                            <div class="input-group">
+                                <i class="fas fa-envelope"></i>
+                                <input type="email" id="loginEmail" name="email" required placeholder="seu@email.com">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="loginPassword">Senha</label>
+                            <div class="input-group">
+                                <i class="fas fa-lock"></i>
+                                <input type="password" id="loginPassword" name="password" required placeholder="Sua senha">
+                                <button type="button" class="password-toggle" onclick="togglePassword('loginPassword')">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="form-options">
+                            <label class="checkbox-container">
+                                <input type="checkbox" id="rememberMe">
+                                <span class="checkmark"></span>
+                                Lembrar de mim
+                            </label>
+                        </div>
+                        
+                        <button type="submit" class="btn-primary">
+                            <i class="fas fa-sign-in-alt"></i> Entrar
+                        </button>
+                        
+                        <div class="demo-login">
+                            <p>Para demonstração, use:</p>
+                            <button type="button" class="btn-demo" onclick="fillDemoLogin()">
+                                <i class="fas fa-user"></i> Login Demo
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Register Form -->
+                    <form id="registerForm" class="auth-form">
+                        <div class="form-group">
+                            <label for="registerName">Nome Completo</label>
+                            <div class="input-group">
+                                <i class="fas fa-user"></i>
+                                <input type="text" id="registerName" name="name" required placeholder="Seu nome completo">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="registerEmail">Email</label>
+                            <div class="input-group">
+                                <i class="fas fa-envelope"></i>
+                                <input type="email" id="registerEmail" name="email" required placeholder="seu@email.com">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="registerPhone">Telefone</label>
+                            <div class="input-group">
+                                <i class="fas fa-phone"></i>
+                                <input type="tel" id="registerPhone" name="phone" required placeholder="(11) 99999-9999">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="registerBirthDate">Data de Nascimento</label>
+                            <div class="input-group">
+                                <i class="fas fa-calendar"></i>
+                                <input type="date" id="registerBirthDate" name="birthDate" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="registerPassword">Senha</label>
+                            <div class="input-group">
+                                <i class="fas fa-lock"></i>
+                                <input type="password" id="registerPassword" name="password" required placeholder="Mínimo 6 caracteres">
+                                <button type="button" class="password-toggle" onclick="togglePassword('registerPassword')">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="confirmPassword">Confirmar Senha</label>
+                            <div class="input-group">
+                                <i class="fas fa-lock"></i>
+                                <input type="password" id="confirmPassword" name="confirmPassword" required placeholder="Confirme sua senha">
+                                <button type="button" class="password-toggle" onclick="togglePassword('confirmPassword')">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="form-options">
+                            <label class="checkbox-container">
+                                <input type="checkbox" id="acceptTerms" required>
+                                <span class="checkmark"></span>
+                                Aceito os <a href="#" onclick="showTerms()">termos de uso</a> e <a href="#" onclick="showPrivacy()">política de privacidade</a>
+                            </label>
+                        </div>
+                        
+                        <button type="submit" class="btn-primary">
+                            <i class="fas fa-user-plus"></i> Criar Conta
+                        </button>
+                    </form>
+
+                    <!-- Forgot Password Form -->
+                    <form id="forgotForm" class="auth-form">
+                        <div class="form-group">
+                            <label for="forgotEmail">Email</label>
+                            <div class="input-group">
+                                <i class="fas fa-envelope"></i>
+                                <input type="email" id="forgotEmail" name="email" required placeholder="seu@email.com">
+                            </div>
+                        </div>
+                        
+                        <p class="form-help">
+                            Digite seu email para receber as instruções de recuperação de senha.
+                        </p>
+                        
+                        <button type="submit" class="btn-primary">
+                            <i class="fas fa-paper-plane"></i> Enviar Instruções
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Client Dashboard -->
+        <section id="clientDashboard" class="client-dashboard" style="display: none;">
+            <div class="dashboard-container">
+                <!-- Welcome Header -->
+                <div class="welcome-header">
+                    <div class="welcome-content">
+                        <h1>Bem-vindo(a), <span id="clientName">Cliente</span>!</h1>
+                        <p>Acompanhe seu progresso nutricional e mantenha-se no caminho certo</p>
+                    </div>
+                    <div class="welcome-actions">
+                        <button class="btn-secondary" onclick="logout()">
+                            <i class="fas fa-sign-out-alt"></i> Sair
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Quick Stats -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="totalConsultations">0</h3>
+                            <p>Consultas Realizadas</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-weight"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="weightProgress">0kg</h3>
+                            <p>Progresso de Peso</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-apple-alt"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="activePlans">0</h3>
+                            <p>Planos Ativos</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="achievedGoals">0</h3>
+                            <p>Metas Alcançadas</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Content Tabs -->
+                <div class="dashboard-tabs">
+                    <button class="tab-btn active" onclick="switchDashboardTab('overview')">
+                        <i class="fas fa-chart-line"></i> Visão Geral
+                    </button>
+                    <button class="tab-btn" onclick="switchDashboardTab('appointments')">
+                        <i class="fas fa-calendar"></i> Consultas
+                    </button>
+                    <button class="tab-btn" onclick="switchDashboardTab('nutrition')">
+                        <i class="fas fa-apple-alt"></i> Plano Nutricional
+                    </button>
+                    <button class="tab-btn" onclick="switchDashboardTab('progress')">
+                        <i class="fas fa-chart-bar"></i> Progresso
+                    </button>
+                    <button class="tab-btn" onclick="switchDashboardTab('profile')">
+                        <i class="fas fa-user"></i> Perfil
+                    </button>
+                </div>
+
+                <!-- Tab Contents -->
+                <div class="tab-content">
+                    <!-- Overview Tab -->
+                    <div id="overviewTab" class="tab-pane active">
+                        <div class="overview-grid">
+                            <div class="overview-card">
+                                <h3><i class="fas fa-calendar-alt"></i> Próxima Consulta</h3>
+                                <div class="next-appointment" id="nextAppointment">
+                                    <p>Nenhuma consulta agendada</p>
+                                    <button class="btn-primary" onclick="scheduleAppointment()">
+                                        <i class="fas fa-plus"></i> Agendar Consulta
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="overview-card">
+                                <h3><i class="fas fa-chart-line"></i> Progresso Recente</h3>
+                                <div class="progress-chart">
+                                    <canvas id="progressChart" width="400" height="200"></canvas>
+                                </div>
+                            </div>
+                            
+                            <div class="overview-card">
+                                <h3><i class="fas fa-bell"></i> Lembretes</h3>
+                                <div class="reminders-list" id="remindersList">
+                                    <div class="reminder-item">
+                                        <i class="fas fa-water"></i>
+                                        <span>Beber 2L de água hoje</span>
+                                    </div>
+                                    <div class="reminder-item">
+                                        <i class="fas fa-utensils"></i>
+                                        <span>Seguir o plano alimentar</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="overview-card">
+                                <h3><i class="fas fa-star"></i> Conquistas</h3>
+                                <div class="achievements" id="achievementsList">
+                                    <div class="achievement">
+                                        <i class="fas fa-medal"></i>
+                                        <span>Primeira semana completa!</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Appointments Tab -->
+                    <div id="appointmentsTab" class="tab-pane">
+                        <div class="appointments-section">
+                            <div class="section-header">
+                                <h3><i class="fas fa-calendar"></i> Minhas Consultas</h3>
+                                <button class="btn-primary" onclick="scheduleAppointment()">
+                                    <i class="fas fa-plus"></i> Nova Consulta
+                                </button>
+                            </div>
+                            
+                            <div class="appointments-list" id="appointmentsList">
+                                <!-- Appointments will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Nutrition Tab -->
+                    <div id="nutritionTab" class="tab-pane">
+                        <div class="nutrition-section">
+                            <div class="section-header">
+                                <h3><i class="fas fa-apple-alt"></i> Meu Plano Nutricional</h3>
+                            </div>
+                            
+                            <div class="nutrition-plan" id="nutritionPlan">
+                                <div class="plan-card">
+                                    <h4>Plano Atual</h4>
+                                    <p>Carregando plano nutricional...</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Progress Tab -->
+                    <div id="progressTab" class="tab-pane">
+                        <div class="progress-section">
+                            <div class="section-header">
+                                <h3><i class="fas fa-chart-bar"></i> Meu Progresso</h3>
+                            </div>
+                            
+                            <div class="progress-charts">
+                                <div class="chart-container">
+                                    <h4>Evolução do Peso</h4>
+                                    <canvas id="weightChart" width="400" height="200"></canvas>
+                                </div>
+                                
+                                <div class="chart-container">
+                                    <h4>IMC ao Longo do Tempo</h4>
+                                    <canvas id="bmiChart" width="400" height="200"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Profile Tab -->
+                    <div id="profileTab" class="tab-pane">
+                        <div class="profile-section">
+                            <div class="section-header">
+                                <h3><i class="fas fa-user"></i> Meu Perfil</h3>
+                            </div>
+                            
+                            <form id="profileForm" class="profile-form">
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label for="profileName">Nome Completo</label>
+                                        <input type="text" id="profileName" name="name" class="form-input">
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="profileEmail">Email</label>
+                                        <input type="email" id="profileEmail" name="email" class="form-input">
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="profilePhone">Telefone</label>
+                                        <input type="tel" id="profilePhone" name="phone" class="form-input">
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="profileBirthDate">Data de Nascimento</label>
+                                        <input type="date" id="profileBirthDate" name="birthDate" class="form-input">
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="profileHeight">Altura (cm)</label>
+                                        <input type="number" id="profileHeight" name="height" class="form-input" min="100" max="250">
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="profileWeight">Peso Atual (kg)</label>
+                                        <input type="number" id="profileWeight" name="weight" class="form-input" min="30" max="300" step="0.1">
+                                    </div>
+                                </div>
+                                
+                                <div class="form-actions">
+                                    <button type="submit" class="btn-primary">
+                                        <i class="fas fa-save"></i> Salvar Alterações
+                                    </button>
+                                    <button type="button" class="btn-secondary" onclick="changePassword()">
+                                        <i class="fas fa-key"></i> Alterar Senha
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Modals -->
+    <div id="appointmentModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-calendar-plus"></i> Agendar Consulta</h3>
+                <button class="modal-close" onclick="closeModal('appointmentModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Você será redirecionado para o sistema de agendamento.</p>
+                <div class="modal-actions">
+                    <button class="btn-primary" onclick="window.open('index.html#contato', '_blank')">
+                        <i class="fas fa-external-link-alt"></i> Ir para Agendamento
+                    </button>
+                    <button class="btn-secondary" onclick="closeModal('appointmentModal')">Cancelar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="client-area-script.js"></script>
+</body>
+</html>

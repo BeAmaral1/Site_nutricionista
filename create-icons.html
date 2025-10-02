@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerador de Ícones PWA</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .icon-preview {
+            display: inline-block;
+            margin: 10px;
+            text-align: center;
+        }
+        .icon {
+            width: 100px;
+            height: 100px;
+            margin-bottom: 5px;
+        }
+        button {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Gerador de Ícones PWA - Nutricionista</h1>
+        <p>Clique no botão abaixo para gerar todos os ícones necessários para o PWA:</p>
+        
+        <button onclick="generateIcons()">Gerar Todos os Ícones</button>
+        <button onclick="downloadIcons()">Baixar Ícones</button>
+        
+        <div id="icons-container"></div>
+    </div>
+
+    <script>
+        function generateIcons() {
+            const sizes = [16, 32, 72, 96, 128, 144, 152, 192, 384, 512];
+            const container = document.getElementById('icons-container');
+            container.innerHTML = '';
+            
+            sizes.forEach(size => {
+                const canvas = document.createElement('canvas');
+                canvas.width = size;
+                canvas.height = size;
+                const ctx = canvas.getContext('2d');
+                
+                // Background gradient
+                const gradient = ctx.createLinearGradient(0, 0, size, size);
+                gradient.addColorStop(0, '#4CAF50');
+                gradient.addColorStop(1, '#81C784');
+                
+                // Draw background with rounded corners
+                const radius = size * 0.125; // 12.5% radius
+                ctx.fillStyle = gradient;
+                roundRect(ctx, 0, 0, size, size, radius);
+                ctx.fill();
+                
+                // Draw apple icon
+                drawApple(ctx, size);
+                
+                // Create download link
+                const link = document.createElement('a');
+                link.download = `icon-${size}x${size}.png`;
+                link.href = canvas.toDataURL();
+                
+                const preview = document.createElement('div');
+                preview.className = 'icon-preview';
+                preview.innerHTML = `
+                    <canvas class="icon" width="${size}" height="${size}"></canvas>
+                    <div>${size}x${size}</div>
+                    <button onclick="downloadIcon('${link.href}', '${link.download}')">Baixar</button>
+                `;
+                
+                const previewCanvas = preview.querySelector('canvas');
+                const previewCtx = previewCanvas.getContext('2d');
+                previewCtx.drawImage(canvas, 0, 0, size, size, 0, 0, 100, 100);
+                
+                container.appendChild(preview);
+            });
+        }
+        
+        function drawApple(ctx, size) {
+            const centerX = size / 2;
+            const centerY = size / 2;
+            const scale = size / 192; // Base size 192
+            
+            ctx.fillStyle = 'white';
+            ctx.strokeStyle = 'white';
+            ctx.lineWidth = 2 * scale;
+            
+            // Apple body
+            ctx.beginPath();
+            ctx.ellipse(centerX, centerY + 10 * scale, 30 * scale, 35 * scale, 0, 0, 2 * Math.PI);
+            ctx.fill();
+            
+            // Apple leaf
+            ctx.fillStyle = '#4CAF50';
+            ctx.beginPath();
+            ctx.ellipse(centerX + 15 * scale, centerY - 20 * scale, 8 * scale, 15 * scale, Math.PI / 4, 0, 2 * Math.PI);
+            ctx.fill();
+            
+            // Apple stem
+            ctx.fillStyle = '#8BC34A';
+            ctx.fillRect(centerX - 2 * scale, centerY - 25 * scale, 4 * scale, 10 * scale);
+            
+            // Add nutrition symbol (plus)
+            ctx.fillStyle = '#FF6B35';
+            ctx.fillRect(centerX - 15 * scale, centerY - 2 * scale, 30 * scale, 4 * scale);
+            ctx.fillRect(centerX - 2 * scale, centerY - 15 * scale, 4 * scale, 30 * scale);
+        }
+        
+        function roundRect(ctx, x, y, width, height, radius) {
+            ctx.beginPath();
+            ctx.moveTo(x + radius, y);
+            ctx.lineTo(x + width - radius, y);
+            ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+            ctx.lineTo(x + width, y + height - radius);
+            ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+            ctx.lineTo(x + radius, y + height);
+            ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+            ctx.lineTo(x, y + radius);
+            ctx.quadraticCurveTo(x, y, x + radius, y);
+            ctx.closePath();
+        }
+        
+        function downloadIcon(href, filename) {
+            const link = document.createElement('a');
+            link.href = href;
+            link.download = filename;
+            link.click();
+        }
+        
+        function downloadIcons() {
+            const links = document.querySelectorAll('.icon-preview button');
+            links.forEach((button, index) => {
+                setTimeout(() => {
+                    button.click();
+                }, index * 100);
+            });
+        }
+        
+        // Generate icons on load
+        window.onload = generateIcons;
+    </script>
+</body>
+</html>

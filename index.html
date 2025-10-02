@@ -1,0 +1,1361 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dra. Ana Silva - Nutricionista</title>
+    
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#4CAF50">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="NutriApp">
+    <meta name="description" content="Consultório de Nutrição Digital - Agende consultas, acompanhe seu progresso e tenha acesso a planos personalizados">
+    
+    <!-- PWA Icons -->
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icons/icon-192x192.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="icons/icon-16x16.png">
+    
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Skip to content link for accessibility -->
+    <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <div class="loader">
+            <div class="apple"></div>
+            <div class="loading-text">Carregando...</div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-apple-alt"></i>
+                NutriVida
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home" onclick="closeMenu()">Início</a></li>
+                <li><a href="#about" onclick="closeMenu()">Sobre</a></li>
+                <li><a href="#services" onclick="closeMenu()">Serviços</a></li>
+                <li><a href="#testimonials" onclick="closeMenu()">Depoimentos</a></li>
+                <li><a href="#faq" onclick="closeMenu()">FAQ</a></li>
+                <li><a href="#contact" onclick="closeMenu()">Contato</a></li>
+                <li><a href="client-area.html" class="client-area-link" onclick="closeMenu()">Área do Cliente</a></li>
+            </ul>
+            <div class="nav-controls">
+                <div class="hamburger" id="hamburger" onclick="toggleMenu()" aria-controls="navMenu" aria-expanded="false" aria-label="Abrir menu" role="button" tabindex="0">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <main id="main-content">
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>Transforme sua vida através da <span class="highlight">nutrição</span></h1>
+                <p>Consultoria nutricional personalizada para alcançar seus objetivos de saúde e bem-estar</p>
+                <div class="hero-buttons">
+                    <button class="btn-primary" onclick="openModal('appointment')">Agendar Consulta</button>
+                    <button class="btn-secondary" onclick="scrollToSection('about')">Saiba Mais</button>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="floating-card">
+                    <i class="fas fa-heartbeat"></i>
+                    <span>Saúde em primeiro lugar</span>
+                </div>
+            </div>
+        </div>
+        <div class="hero-stats">
+            <div class="stat">
+                <h3>500+</h3>
+                <p>Pacientes atendidos</p>
+            </div>
+            <div class="stat">
+                <h3>95%</h3>
+                <p>Taxa de sucesso</p>
+            </div>
+            <div class="stat">
+                <h3>8+</h3>
+                <p>Anos de experiência</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-image">
+                    <div class="image-placeholder">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                </div>
+                <div class="about-text">
+                    <h2>Sobre Dra. Ana Silva</h2>
+                    <p>Nutricionista formada pela USP com especialização em nutrição clínica e esportiva. Dedico minha carreira a ajudar pessoas a alcançarem seus objetivos através de uma alimentação equilibrada e personalizada.</p>
+                    <div class="credentials">
+                        <div class="credential">
+                            <i class="fas fa-graduation-cap"></i>
+                            <span>Graduação em Nutrição - USP</span>
+                        </div>
+                        <div class="credential">
+                            <i class="fas fa-certificate"></i>
+                            <span>Especialização em Nutrição Clínica</span>
+                        </div>
+                        <div class="credential">
+                            <i class="fas fa-medal"></i>
+                            <span>Certificação em Nutrição Esportiva</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <h2>Nossos Serviços</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-apple-alt"></i>
+                    </div>
+                    <h3>Consulta Nutricional</h3>
+                    <p>Avaliação completa do seu estado nutricional com plano alimentar personalizado</p>
+                    <button class="btn-service" onclick="openModal('service-info')">Saiba Mais</button>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-dumbbell"></i>
+                    </div>
+                    <h3>Nutrição Esportiva</h3>
+                    <p>Planos alimentares específicos para atletas e praticantes de atividade física</p>
+                    <button class="btn-service" onclick="openModal('service-info')">Saiba Mais</button>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>Nutrição Clínica</h3>
+                    <p>Tratamento nutricional para condições específicas de saúde</p>
+                    <button class="btn-service" onclick="openModal('service-info')">Saiba Mais</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Section -->
+    <section id="blog" class="blog">
+        <div class="container">
+            <h2>Artigos e Dicas</h2>
+            <div class="blog-grid">
+                <article class="blog-card">
+                    <div class="blog-image">
+                        <i class="fas fa-apple-alt"></i>
+                    </div>
+                    <div class="blog-content">
+                        <span class="blog-date">15 Set 2024</span>
+                        <h3>5 Alimentos que Aceleram o Metabolismo</h3>
+                        <p>Descubra quais alimentos podem ajudar a acelerar seu metabolismo de forma natural...</p>
+                        <button class="btn-read-more" onclick="openBlogModal('blog1')">Ler Mais</button>
+                    </div>
+                </article>
+                <article class="blog-card">
+                    <div class="blog-image">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <div class="blog-content">
+                        <span class="blog-date">12 Set 2024</span>
+                        <h3>Hidratação: Mais Importante do que Você Imagina</h3>
+                        <p>A água é fundamental para o bom funcionamento do organismo. Saiba como se hidratar corretamente...</p>
+                        <button class="btn-read-more" onclick="openBlogModal('blog2')">Ler Mais</button>
+                    </div>
+                </article>
+                <article class="blog-card">
+                    <div class="blog-image">
+                        <i class="fas fa-dumbbell"></i>
+                    </div>
+                    <div class="blog-content">
+                        <span class="blog-date">10 Set 2024</span>
+                        <h3>Nutrição Pré e Pós Treino</h3>
+                        <p>Maximize seus resultados com a alimentação adequada antes e depois dos exercícios...</p>
+                        <button class="btn-read-more" onclick="openBlogModal('blog3')">Ler Mais</button>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- BMI Calculator Section -->
+    <section id="bmi-calculator" class="bmi-calculator">
+        <div class="container">
+            <h2>Calculadora de IMC</h2>
+            <div class="calculator-content">
+                <div class="calculator-form">
+                    <h3>Calcule seu Índice de Massa Corporal</h3>
+                    <div class="form-group">
+                        <label for="weight">Peso (kg)</label>
+                        <input type="number" id="weight" placeholder="Ex: 70" step="0.1" min="1" max="300">
+                    </div>
+                    <div class="form-group">
+                        <label for="height">Altura (cm)</label>
+                        <input type="number" id="height" placeholder="Ex: 170" step="1" min="50" max="250">
+                    </div>
+                    <button class="btn-primary" onclick="calculateBMI()">Calcular IMC</button>
+                </div>
+                <div class="calculator-result">
+                    <div id="bmi-result" class="bmi-result-display">
+                        <div class="bmi-value">
+                            <span id="bmi-number">--</span>
+                            <small>kg/m²</small>
+                        </div>
+                        <div class="bmi-category" id="bmi-category">Insira seus dados</div>
+                        <div class="bmi-description" id="bmi-description">
+                            Digite seu peso e altura para calcular seu IMC
+                        </div>
+                    </div>
+                    <div class="bmi-chart">
+                        <div class="bmi-range underweight">
+                            <span>Abaixo do peso</span>
+                            <small>&lt; 18.5</small>
+                        </div>
+                        <div class="bmi-range normal">
+                            <span>Peso normal</span>
+                            <small>18.5 - 24.9</small>
+                        </div>
+                        <div class="bmi-range overweight">
+                            <span>Sobrepeso</span>
+                            <small>25.0 - 29.9</small>
+                        </div>
+                        <div class="bmi-range obese">
+                            <span>Obesidade</span>
+                            <small>&gt; 30.0</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="gallery">
+        <div class="container">
+            <h2>Transformações</h2>
+            <p class="gallery-subtitle">Veja alguns resultados incríveis dos nossos pacientes</p>
+            <div class="gallery-grid">
+                <div class="gallery-item" onclick="openLightbox(0)">
+                    <div class="gallery-placeholder">
+                        <i class="fas fa-user"></i>
+                        <div class="overlay">
+                            <span>Maria - Perdeu 15kg</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item" onclick="openLightbox(1)">
+                    <div class="gallery-placeholder">
+                        <i class="fas fa-user"></i>
+                        <div class="overlay">
+                            <span>João - Ganhou massa muscular</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item" onclick="openLightbox(2)">
+                    <div class="gallery-placeholder">
+                        <i class="fas fa-user"></i>
+                        <div class="overlay">
+                            <span>Ana - Melhorou a saúde</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item" onclick="openLightbox(3)">
+                    <div class="gallery-placeholder">
+                        <i class="fas fa-user"></i>
+                        <div class="overlay">
+                            <span>Carlos - Perdeu 20kg</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recipes Section -->
+    <section id="recipes" class="recipes">
+        <div class="container">
+            <h2>Receitas Saudáveis</h2>
+            <div class="recipes-grid">
+                <div class="recipe-card">
+                    <div class="recipe-image">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <div class="recipe-content">
+                        <h3>Salada Detox Colorida</h3>
+                        <div class="recipe-info">
+                            <span><i class="fas fa-clock"></i> 15 min</span>
+                            <span><i class="fas fa-fire"></i> 180 kcal</span>
+                        </div>
+                        <p>Uma salada rica em nutrientes e antioxidantes para desintoxicar o organismo.</p>
+                        <button class="btn-recipe" onclick="openRecipeModal('recipe1')">Ver Receita</button>
+                    </div>
+                </div>
+                <div class="recipe-card">
+                    <div class="recipe-image">
+                        <i class="fas fa-fish"></i>
+                    </div>
+                    <div class="recipe-content">
+                        <h3>Salmão Grelhado com Quinoa</h3>
+                        <div class="recipe-info">
+                            <span><i class="fas fa-clock"></i> 25 min</span>
+                            <span><i class="fas fa-fire"></i> 420 kcal</span>
+                        </div>
+                        <p>Prato rico em ômega-3 e proteínas de alta qualidade.</p>
+                        <button class="btn-recipe" onclick="openRecipeModal('recipe2')">Ver Receita</button>
+                    </div>
+                </div>
+                <div class="recipe-card">
+                    <div class="recipe-image">
+                        <i class="fas fa-seedling"></i>
+                    </div>
+                    <div class="recipe-content">
+                        <h3>Smoothie Verde Energizante</h3>
+                        <div class="recipe-info">
+                            <span><i class="fas fa-clock"></i> 5 min</span>
+                            <span><i class="fas fa-fire"></i> 150 kcal</span>
+                        </div>
+                        <p>Bebida nutritiva para começar o dia com energia e vitalidade.</p>
+                        <button class="btn-recipe" onclick="openRecipeModal('recipe3')">Ver Receita</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Carousel -->
+    <section id="testimonials" class="testimonials">
+        <div class="container">
+            <h2>O que nossos pacientes dizem</h2>
+            <div class="carousel-container">
+                <div class="carousel">
+                    <div class="testimonial active">
+                        <div class="testimonial-content">
+                            <p>"Dra. Ana mudou completamente minha relação com a comida. Perdi 15kg de forma saudável e sustentável!"</p>
+                            <div class="testimonial-author">
+                                <strong>Maria Santos</strong>
+                                <span>Executiva</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial">
+                        <div class="testimonial-content">
+                            <p>"Profissional excepcional! Me ajudou a melhorar meu desempenho nos treinos através da alimentação."</p>
+                            <div class="testimonial-author">
+                                <strong>João Silva</strong>
+                                <span>Atleta</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial">
+                        <div class="testimonial-content">
+                            <p>"Atendimento humanizado e resultados incríveis. Recomendo para todos!"</p>
+                            <div class="testimonial-author">
+                                <strong>Ana Costa</strong>
+                                <span>Professora</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-controls">
+                    <button class="prev" onclick="changeSlide(-1)"><i class="fas fa-chevron-left"></i></button>
+                    <button class="next" onclick="changeSlide(1)"><i class="fas fa-chevron-right"></i></button>
+                </div>
+                <div class="carousel-dots">
+                    <span class="dot active" onclick="currentSlide(1)"></span>
+                    <span class="dot" onclick="currentSlide(2)"></span>
+                    <span class="dot" onclick="currentSlide(3)"></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Testimonials Section -->
+    <section id="video-testimonials" class="video-testimonials">
+        <div class="container">
+            <div class="section-header">
+                <h2>Depoimentos em Vídeo</h2>
+                <p>Veja o que nossos pacientes têm a dizer sobre sua transformação</p>
+            </div>
+            
+            <div class="video-grid">
+                <div class="video-testimonial-card featured" onclick="playVideo('video1')">
+                    <div class="video-thumbnail">
+                        <img src="https://via.placeholder.com/600x400/4CAF50/ffffff?text=Depoimento+Maria" alt="Depoimento Maria">
+                        <div class="play-button">
+                            <i class="fas fa-play"></i>
+                        </div>
+                        <div class="video-duration">2:15</div>
+                    </div>
+                    <div class="video-info">
+                        <h3>Maria Santos</h3>
+                        <p>"Perdi 15kg em 6 meses"</p>
+                        <div class="video-stats">
+                            <span><i class="fas fa-eye"></i> 1.2k visualizações</span>
+                            <span><i class="fas fa-heart"></i> 98 likes</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="video-testimonial-card" onclick="playVideo('video2')">
+                    <div class="video-thumbnail">
+                        <img src="https://via.placeholder.com/400x300/FF6B35/ffffff?text=Depoimento+João" alt="Depoimento João">
+                        <div class="play-button">
+                            <i class="fas fa-play"></i>
+                        </div>
+                        <div class="video-duration">1:45</div>
+                    </div>
+                    <div class="video-info">
+                        <h3>João Silva</h3>
+                        <p>"Melhorei meu desempenho esportivo"</p>
+                        <div class="video-stats">
+                            <span><i class="fas fa-eye"></i> 856 visualizações</span>
+                            <span><i class="fas fa-heart"></i> 76 likes</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="video-testimonial-card" onclick="playVideo('video3')">
+                    <div class="video-thumbnail">
+                        <img src="https://via.placeholder.com/400x300/F7931E/ffffff?text=Depoimento+Ana" alt="Depoimento Ana">
+                        <div class="play-button">
+                            <i class="fas fa-play"></i>
+                        </div>
+                        <div class="video-duration">3:20</div>
+                    </div>
+                    <div class="video-info">
+                        <h3>Ana Costa</h3>
+                        <p>"Mudança completa de vida"</p>
+                        <div class="video-stats">
+                            <span><i class="fas fa-eye"></i> 2.1k visualizações</span>
+                            <span><i class="fas fa-heart"></i> 145 likes</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="video-testimonial-card" onclick="playVideo('video4')">
+                    <div class="video-thumbnail">
+                        <img src="https://via.placeholder.com/400x300/81C784/ffffff?text=Depoimento+Carlos" alt="Depoimento Carlos">
+                        <div class="play-button">
+                            <i class="fas fa-play"></i>
+                        </div>
+                        <div class="video-duration">2:30</div>
+                    </div>
+                    <div class="video-info">
+                        <h3>Carlos Oliveira</h3>
+                        <p>"Controle da diabetes através da alimentação"</p>
+                        <div class="video-stats">
+                            <span><i class="fas fa-eye"></i> 1.8k visualizações</span>
+                            <span><i class="fas fa-heart"></i> 112 likes</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="video-testimonial-card" onclick="playVideo('video5')">
+                    <div class="video-thumbnail">
+                        <img src="https://via.placeholder.com/400x300/FF8A65/ffffff?text=Depoimento+Lucia" alt="Depoimento Lucia">
+                        <div class="play-button">
+                            <i class="fas fa-play"></i>
+                        </div>
+                        <div class="video-duration">1:55</div>
+                    </div>
+                    <div class="video-info">
+                        <h3>Lucia Fernandes</h3>
+                        <p>"Recuperação pós-cirurgia"</p>
+                        <div class="video-stats">
+                            <span><i class="fas fa-eye"></i> 967 visualizações</span>
+                            <span><i class="fas fa-heart"></i> 89 likes</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="video-testimonial-card" onclick="playVideo('video6')">
+                    <div class="video-thumbnail">
+                        <img src="https://via.placeholder.com/400x300/A5D6A7/ffffff?text=Depoimento+Pedro" alt="Depoimento Pedro">
+                        <div class="play-button">
+                            <i class="fas fa-play"></i>
+                        </div>
+                        <div class="video-duration">2:45</div>
+                    </div>
+                    <div class="video-info">
+                        <h3>Pedro Santos</h3>
+                        <p>"Ganho de massa muscular saudável"</p>
+                        <div class="video-stats">
+                            <span><i class="fas fa-eye"></i> 1.5k visualizações</span>
+                            <span><i class="fas fa-heart"></i> 98 likes</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="video-cta">
+                <h3>Quer ser o próximo depoimento?</h3>
+                <p>Agende sua consulta e comece sua transformação hoje mesmo!</p>
+                <button class="btn-primary" onclick="openModal()">
+                    <i class="fas fa-calendar-plus"></i>
+                    Agendar Consulta
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Modal -->
+    <div id="videoModal" class="video-modal">
+        <div class="video-modal-content">
+            <div class="video-modal-header">
+                <h3 id="videoModalTitle">Depoimento</h3>
+                <button class="video-modal-close" onclick="closeVideoModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="video-modal-body">
+                <div class="video-player">
+                    <video id="testimonialVideo" controls>
+                        <source src="" type="video/mp4">
+                        Seu navegador não suporta vídeos HTML5.
+                    </video>
+                </div>
+                <div class="video-details">
+                    <div class="video-author">
+                        <div class="author-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="author-info">
+                            <h4 id="videoAuthor">Nome do Cliente</h4>
+                            <p id="videoDescription">Descrição do depoimento</p>
+                        </div>
+                    </div>
+                    <div class="video-actions">
+                        <button class="video-action-btn" onclick="likeVideo()">
+                            <i class="fas fa-heart"></i>
+                            <span id="likeCount">0</span>
+                        </button>
+                        <button class="video-action-btn" onclick="shareVideo()">
+                            <i class="fas fa-share"></i>
+                            Compartilhar
+                        </button>
+                        <button class="video-action-btn" onclick="openModal()">
+                            <i class="fas fa-calendar-plus"></i>
+                            Agendar Consulta
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="faq">
+        <div class="container">
+            <h2>Perguntas Frequentes</h2>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>Como funciona a primeira consulta?</span>
+                        <i class="fas fa-plus"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Na primeira consulta, realizamos uma avaliação completa do seu histórico de saúde, hábitos alimentares e objetivos. Com base nessas informações, elaboramos um plano nutricional personalizado.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>Qual a duração do acompanhamento?</span>
+                        <i class="fas fa-plus"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>O acompanhamento varia conforme seus objetivos. Geralmente recomendamos consultas mensais nos primeiros 3 meses, depois a cada 2-3 meses para manutenção.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>Vocês atendem online?</span>
+                        <i class="fas fa-plus"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Sim! Oferecemos consultas online via videochamada para sua comodidade. O atendimento tem a mesma qualidade da consulta presencial.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2>Entre em Contato</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>Endereço</h4>
+                            <p>Rua das Flores, 123<br>São Paulo - SP</p>
+                            <button class="btn-map" onclick="openMapModal()">Ver no Mapa</button>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h4>Telefone</h4>
+                            <p>(11) 99999-9999</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>Email</h4>
+                            <p>contato@draanasilva.com</p>
+                        </div>
+                    </div>
+                </div>
+                <form class="contact-form" id="contactForm">
+                    <div class="form-group">
+                        <input type="text" id="name" name="name" placeholder="Seu nome" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="email" name="email" placeholder="Seu email" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" id="phone" name="phone" placeholder="Seu telefone">
+                    </div>
+                    <div class="form-group">
+                        <textarea id="message" name="message" placeholder="Sua mensagem" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary">Enviar Mensagem</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="logo">
+                        <i class="fas fa-leaf"></i>
+                        <span>Dra. Ana Silva</span>
+                    </div>
+                    <p>Transformando vidas através da nutrição personalizada e cuidado humanizado.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Links Rápidos</h4>
+                    <ul>
+                        <li><a href="#home">Início</a></li>
+                        <li><a href="#about">Sobre</a></li>
+                        <li><a href="#services">Serviços</a></li>
+                        <li><a href="#contact">Contato</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Redes Sociais</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Dra. Ana Silva. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <div id="appointment-modal" class="modal">
+        <div class="modal-content appointment-modal-content">
+            <span class="close" onclick="closeModal('appointment')">&times;</span>
+            <h3><i class="fas fa-calendar-check"></i> Agendar Consulta</h3>
+            
+            <!-- Step 1: Service Selection -->
+            <div id="step-service" class="appointment-step active">
+                <h4>1. Escolha o Tipo de Consulta</h4>
+                <div class="service-options">
+                    <div class="service-card" data-service="consulta-inicial" data-price="150" data-duration="60">
+                        <div class="service-icon"><i class="fas fa-user-plus"></i></div>
+                        <h5>Consulta Inicial</h5>
+                        <p>Avaliação completa e plano personalizado</p>
+                        <div class="service-details">
+                            <span class="price">R$ 150</span>
+                            <span class="duration">60 min</span>
+                        </div>
+                    </div>
+                    <div class="service-card" data-service="retorno" data-price="100" data-duration="45">
+                        <div class="service-icon"><i class="fas fa-redo"></i></div>
+                        <h5>Consulta de Retorno</h5>
+                        <p>Acompanhamento e ajustes no plano</p>
+                        <div class="service-details">
+                            <span class="price">R$ 100</span>
+                            <span class="duration">45 min</span>
+                        </div>
+                    </div>
+                    <div class="service-card" data-service="online" data-price="120" data-duration="50">
+                        <div class="service-icon"><i class="fas fa-video"></i></div>
+                        <h5>Consulta Online</h5>
+                        <p>Atendimento por videochamada</p>
+                        <div class="service-details">
+                            <span class="price">R$ 120</span>
+                            <span class="duration">50 min</span>
+                        </div>
+                    </div>
+                </div>
+                <button class="btn-next" onclick="nextStep('calendar')" disabled>Continuar</button>
+            </div>
+
+            <!-- Step 2: Calendar Selection -->
+            <div id="step-calendar" class="appointment-step">
+                <h4>2. Escolha a Data e Horário</h4>
+                <div class="calendar-container">
+                    <div class="calendar-header">
+                        <button class="calendar-nav" onclick="changeMonth(-1)"><i class="fas fa-chevron-left"></i></button>
+                        <h5 id="calendar-month-year"></h5>
+                        <button class="calendar-nav" onclick="changeMonth(1)"><i class="fas fa-chevron-right"></i></button>
+                    </div>
+                    <div class="calendar-grid">
+                        <div class="calendar-weekdays">
+                            <div>Dom</div><div>Seg</div><div>Ter</div><div>Qua</div><div>Qui</div><div>Sex</div><div>Sáb</div>
+                        </div>
+                        <div id="calendar-days" class="calendar-days"></div>
+                    </div>
+                </div>
+                <div class="time-slots">
+                    <h5>Horários Disponíveis</h5>
+                    <div id="available-times" class="time-grid"></div>
+                </div>
+                <div class="step-buttons">
+                    <button class="btn-back" onclick="prevStep('service')">Voltar</button>
+                    <button class="btn-next" onclick="nextStep('details')" disabled>Continuar</button>
+                </div>
+            </div>
+
+            <!-- Step 3: Personal Details -->
+            <div id="step-details" class="appointment-step">
+                <h4>3. Seus Dados</h4>
+                <form id="appointmentForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="appointment-name">Nome Completo:</label>
+                            <input type="text" id="appointment-name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="appointment-phone">Telefone:</label>
+                            <input type="tel" id="appointment-phone" name="phone" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="appointment-email">Email:</label>
+                            <input type="email" id="appointment-email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="appointment-age">Idade:</label>
+                            <input type="number" id="appointment-age" name="age" min="16" max="100" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="appointment-notes">Observações (opcional):</label>
+                        <textarea id="appointment-notes" name="notes" rows="3" placeholder="Alguma informação adicional que gostaria de compartilhar..."></textarea>
+                    </div>
+                    <div class="step-buttons">
+                        <button type="button" class="btn-back" onclick="prevStep('calendar')">Voltar</button>
+                        <button type="button" class="btn-next" onclick="nextStep('confirmation')">Continuar</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Step 4: Confirmation -->
+            <div id="step-confirmation" class="appointment-step">
+                <h4>4. Confirmação do Agendamento</h4>
+                <div class="appointment-summary">
+                    <div class="summary-card">
+                        <h5><i class="fas fa-clipboard-check"></i> Resumo da Consulta</h5>
+                        <div class="summary-item">
+                            <span class="label">Serviço:</span>
+                            <span id="summary-service"></span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="label">Data:</span>
+                            <span id="summary-date"></span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="label">Horário:</span>
+                            <span id="summary-time"></span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="label">Duração:</span>
+                            <span id="summary-duration"></span>
+                        </div>
+                        <div class="summary-item total">
+                            <span class="label">Valor:</span>
+                            <span id="summary-price"></span>
+                        </div>
+                    </div>
+                    
+                    <div class="payment-options">
+                        <h5><i class="fas fa-credit-card"></i> Forma de Pagamento</h5>
+                        <div class="payment-methods">
+                            <label class="payment-method">
+                                <input type="radio" name="payment" value="pix" checked>
+                                <div class="payment-card">
+                                    <i class="fas fa-qrcode"></i>
+                                    <span>PIX (5% desconto)</span>
+                                </div>
+                            </label>
+                            <label class="payment-method">
+                                <input type="radio" name="payment" value="card">
+                                <div class="payment-card">
+                                    <i class="fas fa-credit-card"></i>
+                                    <span>Cartão de Crédito</span>
+                                </div>
+                            </label>
+                            <label class="payment-method">
+                                <input type="radio" name="payment" value="local">
+                                <div class="payment-card">
+                                    <i class="fas fa-handshake"></i>
+                                    <span>Pagar no Local</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="step-buttons">
+                    <button type="button" class="btn-back" onclick="prevStep('details')">Voltar</button>
+                    <button type="button" class="btn-confirm" onclick="proceedToPayment()">
+                        <i class="fas fa-credit-card"></i> Prosseguir para Pagamento
+                    </button>
+                </div>
+            </div>
+
+            <!-- Payment Step -->
+            <div id="step-payment" class="appointment-step">
+                <h4><i class="fas fa-credit-card"></i> Finalizar Pagamento</h4>
+                
+                <div class="payment-summary">
+                    <div class="payment-item">
+                        <span>Serviço:</span>
+                        <span id="payment-service"></span>
+                    </div>
+                    <div class="payment-item">
+                        <span>Data/Hora:</span>
+                        <span id="payment-datetime"></span>
+                    </div>
+                    <div class="payment-item subtotal">
+                        <span>Subtotal:</span>
+                        <span id="payment-subtotal"></span>
+                    </div>
+                    <div class="payment-item discount" id="payment-discount-row" style="display: none;">
+                        <span>Desconto PIX (5%):</span>
+                        <span id="payment-discount"></span>
+                    </div>
+                    <div class="payment-item total">
+                        <span>Total:</span>
+                        <span id="payment-total"></span>
+                    </div>
+                </div>
+
+                <!-- PIX Payment -->
+                <div id="pix-payment" class="payment-section active">
+                    <div class="payment-header">
+                        <i class="fas fa-qrcode"></i>
+                        <h5>Pagamento via PIX</h5>
+                        <span class="discount-badge">5% de desconto</span>
+                    </div>
+                    
+                    <div class="pix-container">
+                        <div class="qr-code">
+                            <div class="qr-placeholder">
+                                <i class="fas fa-qrcode"></i>
+                                <p>QR Code PIX</p>
+                            </div>
+                        </div>
+                        
+                        <div class="pix-info">
+                            <p>Escaneie o QR Code com seu app do banco ou copie a chave PIX:</p>
+                            <div class="pix-key">
+                                <input type="text" id="pixKey" value="nutricionista@exemplo.com" readonly>
+                                <button onclick="copyPixKey()" class="btn-copy">
+                                    <i class="fas fa-copy"></i> Copiar
+                                </button>
+                            </div>
+                            <div class="pix-timer">
+                                <i class="fas fa-clock"></i>
+                                <span>Tempo restante: <strong id="pixTimer">14:59</strong></span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="payment-status">
+                        <div class="status-indicator waiting">
+                            <i class="fas fa-clock"></i>
+                            <span>Aguardando pagamento...</span>
+                        </div>
+                        <button onclick="simulatePixPayment()" class="btn-simulate">
+                            <i class="fas fa-play"></i> Simular Pagamento PIX
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Credit Card Payment -->
+                <div id="card-payment" class="payment-section">
+                    <div class="payment-header">
+                        <i class="fas fa-credit-card"></i>
+                        <h5>Pagamento com Cartão</h5>
+                    </div>
+                    
+                    <form class="card-form">
+                        <div class="card-visual">
+                            <div class="credit-card">
+                                <div class="card-number">
+                                    <span id="cardDisplay">•••• •••• •••• ••••</span>
+                                </div>
+                                <div class="card-info">
+                                    <div class="card-holder">
+                                        <span id="holderDisplay">NOME DO TITULAR</span>
+                                    </div>
+                                    <div class="card-expiry">
+                                        <span id="expiryDisplay">MM/AA</span>
+                                    </div>
+                                </div>
+                                <div class="card-brand">
+                                    <i id="cardBrandIcon" class="fas fa-credit-card"></i>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group full">
+                                <label>Número do Cartão</label>
+                                <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19">
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Nome do Titular</label>
+                                <input type="text" id="cardHolder" placeholder="Nome como no cartão">
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Validade</label>
+                                <input type="text" id="cardExpiry" placeholder="MM/AA" maxlength="5">
+                            </div>
+                            <div class="form-group">
+                                <label>CVV</label>
+                                <input type="text" id="cardCvv" placeholder="123" maxlength="4">
+                            </div>
+                        </div>
+                        
+                        <div class="installments">
+                            <label>Parcelamento</label>
+                            <select id="installments">
+                                <option value="1">1x sem juros</option>
+                                <option value="2">2x sem juros</option>
+                                <option value="3">3x sem juros</option>
+                                <option value="4">4x com juros (2.5% a.m.)</option>
+                                <option value="5">5x com juros (2.5% a.m.)</option>
+                                <option value="6">6x com juros (2.5% a.m.)</option>
+                            </select>
+                        </div>
+                    </form>
+                    
+                    <button onclick="processCardPayment()" class="btn-pay">
+                        <i class="fas fa-lock"></i> Pagar com Cartão
+                    </button>
+                </div>
+
+                <!-- Local Payment -->
+                <div id="local-payment" class="payment-section">
+                    <div class="payment-header">
+                        <i class="fas fa-handshake"></i>
+                        <h5>Pagamento no Local</h5>
+                    </div>
+                    
+                    <div class="local-payment-info">
+                        <div class="info-card">
+                            <i class="fas fa-info-circle"></i>
+                            <div>
+                                <h6>Pagamento na Consulta</h6>
+                                <p>Você pode pagar diretamente no consultório no dia da consulta.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="payment-methods-local">
+                            <h6>Formas aceitas no local:</h6>
+                            <div class="methods-grid">
+                                <div class="method-item">
+                                    <i class="fas fa-money-bill"></i>
+                                    <span>Dinheiro</span>
+                                </div>
+                                <div class="method-item">
+                                    <i class="fas fa-credit-card"></i>
+                                    <span>Cartão</span>
+                                </div>
+                                <div class="method-item">
+                                    <i class="fas fa-qrcode"></i>
+                                    <span>PIX</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button onclick="confirmLocalPayment()" class="btn-confirm-local">
+                        <i class="fas fa-check"></i> Confirmar Agendamento
+                    </button>
+                </div>
+                
+                <div class="step-buttons">
+                    <button type="button" class="btn-back" onclick="prevStep('summary')">Voltar</button>
+                </div>
+            </div>
+
+            <!-- Success Message -->
+            <div id="step-success" class="appointment-step success-step">
+                <div class="success-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h4>Agendamento Confirmado!</h4>
+                <p>Sua consulta foi agendada com sucesso. Você receberá um email de confirmação em breve.</p>
+                <div class="success-actions">
+                    <button class="btn-whatsapp" onclick="sendWhatsAppConfirmation()">
+                        <i class="fab fa-whatsapp"></i> Confirmar no WhatsApp
+                    </button>
+                    <button class="btn-calendar" onclick="addToCalendar()">
+                        <i class="fas fa-calendar-plus"></i> Adicionar ao Calendário
+                    </button>
+                </div>
+                <button class="btn-primary" onclick="closeModal('appointment')">Fechar</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="service-info-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('service-info')">&times;</span>
+            <h3>Informações do Serviço</h3>
+            <p>Nossos serviços são personalizados para atender suas necessidades específicas. Entre em contato para mais informações sobre valores e disponibilidade.</p>
+            <button class="btn-primary" onclick="closeModal('service-info'); openModal('appointment')">Agendar Consulta</button>
+        </div>
+    </div>
+
+    <!-- Blog Modals -->
+    <div id="blog1-modal" class="modal blog-modal">
+        <div class="modal-content modal-large">
+            <span class="close" onclick="closeModal('blog1')">&times;</span>
+            <h3>5 Alimentos que Aceleram o Metabolismo</h3>
+            <div class="blog-meta">
+                <span class="blog-date">15 Set 2024</span>
+                <span class="blog-author">Por Dra. Ana Silva</span>
+            </div>
+            <div class="blog-full-content">
+                <p>O metabolismo é o conjunto de processos químicos que ocorrem no nosso corpo para manter a vida. Alguns alimentos podem naturalmente acelerar esse processo:</p>
+                <h4>1. Pimenta Vermelha</h4>
+                <p>A capsaicina presente na pimenta pode aumentar o metabolismo em até 25% por algumas horas após o consumo.</p>
+                <h4>2. Chá Verde</h4>
+                <p>Rico em catequinas e cafeína, o chá verde pode aumentar a queima de gordura em até 17%.</p>
+                <h4>3. Gengibre</h4>
+                <p>Possui propriedades termogênicas que podem aumentar o gasto calórico em 6%.</p>
+                <h4>4. Canela</h4>
+                <p>Ajuda a regular os níveis de açúcar no sangue e pode acelerar o metabolismo.</p>
+                <h4>5. Proteínas Magras</h4>
+                <p>O corpo gasta mais energia para digerir proteínas, aumentando o efeito térmico dos alimentos.</p>
+                <p><strong>Dica:</strong> Inclua esses alimentos em sua dieta de forma equilibrada e sempre consulte um nutricionista para um plano personalizado.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="blog2-modal" class="modal blog-modal">
+        <div class="modal-content modal-large">
+            <span class="close" onclick="closeModal('blog2')">&times;</span>
+            <h3>Hidratação: Mais Importante do que Você Imagina</h3>
+            <div class="blog-meta">
+                <span class="blog-date">12 Set 2024</span>
+                <span class="blog-author">Por Dra. Ana Silva</span>
+            </div>
+            <div class="blog-full-content">
+                <p>A água representa cerca de 60% do peso corporal em adultos e é essencial para praticamente todas as funções do organismo.</p>
+                <h4>Benefícios da Hidratação Adequada:</h4>
+                <ul>
+                    <li>Melhora o funcionamento dos rins</li>
+                    <li>Auxilia na digestão</li>
+                    <li>Regula a temperatura corporal</li>
+                    <li>Melhora a aparência da pele</li>
+                    <li>Aumenta a disposição e energia</li>
+                </ul>
+                <h4>Quanto Beber?</h4>
+                <p>A recomendação geral é de 35ml por kg de peso corporal. Para uma pessoa de 70kg, isso representa cerca de 2,5 litros por dia.</p>
+                <h4>Dicas para se Hidratar Melhor:</h4>
+                <ul>
+                    <li>Beba água ao acordar</li>
+                    <li>Tenha sempre uma garrafa por perto</li>
+                    <li>Inclua frutas ricas em água na dieta</li>
+                    <li>Monitore a cor da urina</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div id="blog3-modal" class="modal blog-modal">
+        <div class="modal-content modal-large">
+            <span class="close" onclick="closeModal('blog3')">&times;</span>
+            <h3>Nutrição Pré e Pós Treino</h3>
+            <div class="blog-meta">
+                <span class="blog-date">10 Set 2024</span>
+                <span class="blog-author">Por Dra. Ana Silva</span>
+            </div>
+            <div class="blog-full-content">
+                <p>A alimentação adequada antes e depois do exercício é fundamental para maximizar os resultados e acelerar a recuperação.</p>
+                <h4>Pré-Treino (1-2 horas antes):</h4>
+                <ul>
+                    <li>Carboidratos de fácil digestão (banana, aveia)</li>
+                    <li>Proteína magra (iogurte grego, whey protein)</li>
+                    <li>Hidratação adequada</li>
+                    <li>Evite alimentos ricos em fibras e gorduras</li>
+                </ul>
+                <h4>Pós-Treino (até 30 minutos após):</h4>
+                <ul>
+                    <li>Proteína para recuperação muscular</li>
+                    <li>Carboidratos para repor glicogênio</li>
+                    <li>Hidratação para repor eletrólitos</li>
+                    <li>Antioxidantes para reduzir inflamação</li>
+                </ul>
+                <h4>Sugestões de Lanches:</h4>
+                <p><strong>Pré:</strong> Banana com pasta de amendoim, smoothie de frutas</p>
+                <p><strong>Pós:</strong> Shake de whey com frutas, sanduíche de peito de peru</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recipe Modals -->
+    <div id="recipe1-modal" class="modal recipe-modal">
+        <div class="modal-content modal-large">
+            <span class="close" onclick="closeModal('recipe1')">&times;</span>
+            <h3>Salada Detox Colorida</h3>
+            <div class="recipe-header">
+                <div class="recipe-info">
+                    <span><i class="fas fa-clock"></i> 15 min</span>
+                    <span><i class="fas fa-fire"></i> 180 kcal</span>
+                    <span><i class="fas fa-users"></i> 2 porções</span>
+                </div>
+            </div>
+            <div class="recipe-content">
+                <h4>Ingredientes:</h4>
+                <ul>
+                    <li>2 xícaras de folhas verdes mistas</li>
+                    <li>1 cenoura ralada</li>
+                    <li>1 beterraba pequena ralada</li>
+                    <li>1/2 pepino em cubos</li>
+                    <li>1 tomate cereja cortado</li>
+                    <li>1/4 de abacate</li>
+                    <li>2 colheres de sopa de sementes de girassol</li>
+                </ul>
+                <h4>Molho:</h4>
+                <ul>
+                    <li>2 colheres de sopa de azeite extra virgem</li>
+                    <li>1 colher de sopa de vinagre de maçã</li>
+                    <li>1 colher de chá de mel</li>
+                    <li>Sal e pimenta a gosto</li>
+                </ul>
+                <h4>Modo de Preparo:</h4>
+                <ol>
+                    <li>Lave bem todas as folhas e vegetais</li>
+                    <li>Corte todos os ingredientes conforme indicado</li>
+                    <li>Misture todos os ingredientes do molho</li>
+                    <li>Monte a salada em uma tigela grande</li>
+                    <li>Regue com o molho e misture delicadamente</li>
+                    <li>Sirva imediatamente</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+
+    <div id="recipe2-modal" class="modal recipe-modal">
+        <div class="modal-content modal-large">
+            <span class="close" onclick="closeModal('recipe2')">&times;</span>
+            <h3>Salmão Grelhado com Quinoa</h3>
+            <div class="recipe-header">
+                <div class="recipe-info">
+                    <span><i class="fas fa-clock"></i> 25 min</span>
+                    <span><i class="fas fa-fire"></i> 420 kcal</span>
+                    <span><i class="fas fa-users"></i> 2 porções</span>
+                </div>
+            </div>
+            <div class="recipe-content">
+                <h4>Ingredientes:</h4>
+                <ul>
+                    <li>2 filés de salmão (150g cada)</li>
+                    <li>1 xícara de quinoa</li>
+                    <li>2 xícaras de água ou caldo de legumes</li>
+                    <li>1 abobrinha em cubos</li>
+                    <li>1 pimentão vermelho em tiras</li>
+                    <li>2 dentes de alho</li>
+                    <li>Azeite, sal, pimenta e ervas finas</li>
+                </ul>
+                <h4>Modo de Preparo:</h4>
+                <ol>
+                    <li>Cozinhe a quinoa em água fervente por 15 minutos</li>
+                    <li>Tempere o salmão com sal, pimenta e ervas</li>
+                    <li>Grelhe o salmão por 4-5 minutos de cada lado</li>
+                    <li>Refogue os vegetais com alho e azeite</li>
+                    <li>Misture a quinoa com os vegetais</li>
+                    <li>Sirva o salmão sobre a quinoa</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+
+    <div id="recipe3-modal" class="modal recipe-modal">
+        <div class="modal-content modal-large">
+            <span class="close" onclick="closeModal('recipe3')">&times;</span>
+            <h3>Smoothie Verde Energizante</h3>
+            <div class="recipe-header">
+                <div class="recipe-info">
+                    <span><i class="fas fa-clock"></i> 5 min</span>
+                    <span><i class="fas fa-fire"></i> 150 kcal</span>
+                    <span><i class="fas fa-users"></i> 1 porção</span>
+                </div>
+            </div>
+            <div class="recipe-content">
+                <h4>Ingredientes:</h4>
+                <ul>
+                    <li>1 xícara de espinafre fresco</li>
+                    <li>1/2 banana madura</li>
+                    <li>1/2 maçã verde</li>
+                    <li>1 colher de sopa de aveia</li>
+                    <li>1 colher de chá de mel</li>
+                    <li>200ml de água de coco</li>
+                    <li>Suco de 1/2 limão</li>
+                    <li>Gelo a gosto</li>
+                </ul>
+                <h4>Modo de Preparo:</h4>
+                <ol>
+                    <li>Lave bem o espinafre</li>
+                    <li>Corte a banana e a maçã em pedaços</li>
+                    <li>Coloque todos os ingredientes no liquidificador</li>
+                    <li>Bata até obter consistência homogênea</li>
+                    <li>Adicione gelo se desejar</li>
+                    <li>Sirva imediatamente</li>
+                </ol>
+                <p><strong>Dica:</strong> Consuma logo após o preparo para aproveitar todos os nutrientes!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lightbox for Gallery -->
+    <div id="lightbox" class="lightbox">
+        <div class="lightbox-content">
+            <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
+            <div class="lightbox-image">
+                <div class="transformation-placeholder">
+                    <i class="fas fa-user"></i>
+                </div>
+            </div>
+            <div class="lightbox-info">
+                <h3 id="lightbox-title">Transformação</h3>
+                <p id="lightbox-description">Resultado incrível alcançado com dedicação e acompanhamento nutricional personalizado.</p>
+            </div>
+            <div class="lightbox-nav">
+                <button onclick="previousImage()"><i class="fas fa-chevron-left"></i></button>
+                <button onclick="nextImage()"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chatbot -->
+    <div id="chatbot" class="chatbot">
+        <div class="chatbot-header" onclick="toggleChatbot()">
+            <i class="fas fa-comments"></i>
+            <span>Assistente Virtual</span>
+            <i class="fas fa-chevron-up" id="chatbot-toggle"></i>
+        </div>
+        <div class="chatbot-body">
+            <div class="chat-messages" id="chat-messages">
+                <div class="message bot-message">
+                    <div class="message-content">
+                        <p>Olá! Sou a assistente virtual da Dra. Ana. Como posso ajudá-lo hoje?</p>
+                    </div>
+                </div>
+            </div>
+            <div class="chat-input">
+                <input type="text" id="chat-input" placeholder="Digite sua mensagem...">
+                <button onclick="sendMessage()"><i class="fas fa-paper-plane"></i></button>
+            </div>
+            <div class="quick-actions">
+                <button onclick="quickAction('agendar')">Agendar Consulta</button>
+                <button onclick="quickAction('servicos')">Nossos Serviços</button>
+                <button onclick="quickAction('contato')">Entrar em Contato</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Map Modal -->
+    <div id="map-modal" class="modal">
+        <div class="modal-content modal-large">
+            <span class="close" onclick="closeModal('map')">&times;</span>
+            <h3>Nossa Localização</h3>
+            <div class="map-container">
+                <div class="interactive-map">
+                    <div class="map-placeholder">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <h4>Rua das Flores, 123</h4>
+                        <p>São Paulo - SP, CEP: 01234-567</p>
+                        <div class="map-info">
+                            <div class="map-detail">
+                                <i class="fas fa-subway"></i>
+                                <span>Próximo ao Metrô Vila Madalena</span>
+                            </div>
+                            <div class="map-detail">
+                                <i class="fas fa-parking"></i>
+                                <span>Estacionamento disponível</span>
+                            </div>
+                            <div class="map-detail">
+                                <i class="fas fa-wheelchair"></i>
+                                <span>Acesso para cadeirantes</span>
+                            </div>
+                        </div>
+                        <div class="map-actions">
+                            <button class="btn-primary" onclick="openDirections()">
+                                <i class="fas fa-route"></i> Como Chegar
+                            </button>
+                            <button class="btn-secondary" onclick="openGoogleMaps()">
+                                <i class="fab fa-google"></i> Ver no Google Maps
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="script.js"></script>
+    </main>
+</body>
+</html>

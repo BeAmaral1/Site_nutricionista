@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Administrativo - Nutricionista</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="dashboard-styles.css">
+</head>
+<body>
+    <!-- Sidebar Toggle Button -->
+    <button class="sidebar-toggle" onclick="toggleSidebar()" aria-label="Toggle Sidebar">
+        <i class="fas fa-bars"></i>
+    </button>
+    
+    <!-- Sidebar Overlay -->
+    <div class="sidebar-overlay" onclick="closeSidebar()"></div>
+    
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="dashboard-sidebar" id="dashboardSidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-heartbeat"></i>
+                    <h2>NutriDash</h2>
+                </div>
+                <div class="user-info">
+                    <div class="user-avatar">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <div class="user-details">
+                        <h4>Dra. Ana Silva</h4>
+                        <span>Nutricionista</span>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="nav-item active" data-section="overview">
+                        <i class="fas fa-chart-pie"></i>
+                        <span>Visão Geral</span>
+                    </li>
+                    <li class="nav-item" data-section="patients">
+                        <i class="fas fa-users"></i>
+                        <span>Pacientes</span>
+                        <span class="badge">24</span>
+                    </li>
+                    <li class="nav-item" data-section="appointments">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span>Agendamentos</span>
+                        <span class="badge">8</span>
+                    </li>
+                    <li class="nav-item" data-section="nutrition">
+                        <i class="fas fa-apple-alt"></i>
+                        <span>Planos Nutricionais</span>
+                    </li>
+                    <li class="nav-item" data-section="analytics">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Relatórios</span>
+                    </li>
+                    <li class="nav-item" data-section="finance">
+                        <i class="fas fa-dollar-sign"></i>
+                        <span>Financeiro</span>
+                    </li>
+                    <li class="nav-item" data-section="messages">
+                        <i class="fas fa-comments"></i>
+                        <span>Mensagens</span>
+                        <span class="badge new">3</span>
+                    </li>
+                    <li class="nav-item" data-section="backup">
+                        <i class="fas fa-download"></i>
+                        <span>Backup</span>
+                    </li>
+                    <li class="nav-item" data-section="settings">
+                        <i class="fas fa-cog"></i>
+                        <span>Configurações</span>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="btn-logout">
+                    <i class="fas fa-sign-out-alt"></i>
+                    Sair
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+            <header class="dashboard-header">
+                <div class="header-left">
+                    <button class="menu-toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h1 id="page-title">Visão Geral</h1>
+                </div>
+                <div class="header-right">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Buscar pacientes, agendamentos...">
+                    </div>
+                    <div class="header-actions">
+                        <button class="notification-btn">
+                            <i class="fas fa-bell"></i>
+                            <span class="notification-count">5</span>
+                        </button>
+                        <button class="quick-add-btn">
+                            <i class="fas fa-plus"></i>
+                            Novo
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Overview Section -->
+            <section id="overview-section" class="dashboard-section active">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon patients">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-details">
+                            <h3>24</h3>
+                            <p>Pacientes Ativos</p>
+                            <span class="stat-change positive">+12%</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon appointments">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <div class="stat-details">
+                            <h3>8</h3>
+                            <p>Consultas Hoje</p>
+                            <span class="stat-change neutral">-</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon revenue">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <div class="stat-details">
+                            <h3>R$ 3.200</h3>
+                            <p>Receita Mensal</p>
+                            <span class="stat-change positive">+8%</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon satisfaction">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="stat-details">
+                            <h3>4.9</h3>
+                            <p>Avaliação Média</p>
+                            <span class="stat-change positive">+0.2</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3>Próximos Agendamentos</h3>
+                            <button class="btn-view-all">Ver Todos</button>
+                        </div>
+                        <div class="appointments-list">
+                            <div class="appointment-item">
+                                <div class="appointment-time">
+                                    <span class="time">09:00</span>
+                                    <span class="date">Hoje</span>
+                                </div>
+                                <div class="appointment-details">
+                                    <h4>Maria Silva</h4>
+                                    <p>Consulta de Retorno</p>
+                                </div>
+                                <div class="appointment-status confirmed">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                            </div>
+                            <div class="appointment-item">
+                                <div class="appointment-time">
+                                    <span class="time">11:00</span>
+                                    <span class="date">Hoje</span>
+                                </div>
+                                <div class="appointment-details">
+                                    <h4>João Santos</h4>
+                                    <p>Consulta Inicial</p>
+                                </div>
+                                <div class="appointment-status pending">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                            </div>
+                            <div class="appointment-item">
+                                <div class="appointment-time">
+                                    <span class="time">14:00</span>
+                                    <span class="date">Hoje</span>
+                                </div>
+                                <div class="appointment-details">
+                                    <h4>Ana Costa</h4>
+                                    <p>Consulta Online</p>
+                                </div>
+                                <div class="appointment-status confirmed">
+                                    <i class="fas fa-video"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3>Pacientes Recentes</h3>
+                            <button class="btn-view-all">Ver Todos</button>
+                        </div>
+                        <div class="patients-list">
+                            <div class="patient-item">
+                                <div class="patient-avatar">
+                                    <img src="https://via.placeholder.com/40" alt="Maria Silva">
+                                </div>
+                                <div class="patient-info">
+                                    <h4>Maria Silva</h4>
+                                    <p>Última consulta: 2 dias atrás</p>
+                                </div>
+                                <div class="patient-progress">
+                                    <span class="progress-text">-3kg</span>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 60%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="patient-item">
+                                <div class="patient-avatar">
+                                    <img src="https://via.placeholder.com/40" alt="João Santos">
+                                </div>
+                                <div class="patient-info">
+                                    <h4>João Santos</h4>
+                                    <p>Primeira consulta hoje</p>
+                                </div>
+                                <div class="patient-progress">
+                                    <span class="progress-text">Novo</span>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 0%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-card chart-card">
+                        <div class="card-header">
+                            <h3>Receita Mensal</h3>
+                            <select class="chart-period">
+                                <option>Últimos 6 meses</option>
+                                <option>Último ano</option>
+                            </select>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="revenueChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Patients Section -->
+            <section id="patients-section" class="dashboard-section">
+                <div class="section-header">
+                    <div class="section-title">
+                        <h2>Gerenciamento de Pacientes</h2>
+                        <p>Gerencie informações e acompanhe o progresso dos seus pacientes</p>
+                    </div>
+                    <div class="section-actions">
+                        <button class="btn-primary" onclick="openPatientModal()">
+                            <i class="fas fa-plus"></i>
+                            Novo Paciente
+                        </button>
+                        <button class="btn-secondary">
+                            <i class="fas fa-download"></i>
+                            Exportar
+                        </button>
+                    </div>
+                </div>
+
+                <div class="patients-filters">
+                    <div class="filter-group">
+                        <input type="text" placeholder="Buscar paciente..." class="search-input">
+                        <select class="filter-select">
+                            <option>Todos os Status</option>
+                            <option>Ativo</option>
+                            <option>Inativo</option>
+                            <option>Em Tratamento</option>
+                        </select>
+                        <select class="filter-select">
+                            <option>Ordenar por</option>
+                            <option>Nome A-Z</option>
+                            <option>Última Consulta</option>
+                            <option>Progresso</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="patients-table-container">
+                    <table class="patients-table">
+                        <thead>
+                            <tr>
+                                <th>Paciente</th>
+                                <th>Idade</th>
+                                <th>Última Consulta</th>
+                                <th>Progresso</th>
+                                <th>Status</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <div class="patient-cell">
+                                        <img src="https://via.placeholder.com/32" alt="Maria Silva">
+                                        <div>
+                                            <strong>Maria Silva</strong>
+                                            <small>maria@email.com</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>32 anos</td>
+                                <td>15/09/2024</td>
+                                <td>
+                                    <div class="progress-cell">
+                                        <span>-3kg</span>
+                                        <div class="mini-progress">
+                                            <div class="mini-progress-fill" style="width: 60%"></div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td><span class="status-badge active">Ativo</span></td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button class="btn-action" title="Ver Perfil">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <button class="btn-action" title="Editar">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn-action" title="Mensagem">
+                                            <i class="fas fa-message"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="patient-cell">
+                                        <img src="https://via.placeholder.com/32" alt="João Santos">
+                                        <div>
+                                            <strong>João Santos</strong>
+                                            <small>joao@email.com</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>28 anos</td>
+                                <td>16/09/2024</td>
+                                <td>
+                                    <div class="progress-cell">
+                                        <span>Novo</span>
+                                        <div class="mini-progress">
+                                            <div class="mini-progress-fill" style="width: 0%"></div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td><span class="status-badge new">Novo</span></td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button class="btn-action" title="Ver Perfil">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <button class="btn-action" title="Editar">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn-action" title="Mensagem">
+                                            <i class="fas fa-message"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Appointments Section -->
+            <section id="appointments-section" class="dashboard-section">
+                <div class="section-header">
+                    <div class="section-title">
+                        <h2>Agenda de Consultas</h2>
+                        <p>Gerencie seus agendamentos e horários disponíveis</p>
+                    </div>
+                    <div class="section-actions">
+                        <button class="btn-primary">
+                            <i class="fas fa-plus"></i>
+                            Nova Consulta
+                        </button>
+                        <button class="btn-secondary">
+                            <i class="fas fa-calendar"></i>
+                            Visualização
+                        </button>
+                    </div>
+                </div>
+
+                <div class="calendar-container">
+                    <div class="calendar-header">
+                        <button class="calendar-nav-btn" onclick="changeCalendarMonth(-1)">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <h3 id="calendar-month-year">Setembro 2024</h3>
+                        <button class="calendar-nav-btn" onclick="changeCalendarMonth(1)">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                    <div class="calendar-grid">
+                        <div class="calendar-weekdays">
+                            <div>Dom</div><div>Seg</div><div>Ter</div><div>Qua</div><div>Qui</div><div>Sex</div><div>Sáb</div>
+                        </div>
+                        <div class="calendar-days" id="calendar-days">
+                            <!-- Calendar days will be generated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="appointments-timeline">
+                    <h3>Agenda de Hoje - 16 de Setembro</h3>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-time">09:00</div>
+                            <div class="timeline-content">
+                                <h4>Maria Silva</h4>
+                                <p>Consulta de Retorno - Presencial</p>
+                                <div class="timeline-actions">
+                                    <button class="btn-sm">Iniciar</button>
+                                    <button class="btn-sm secondary">Reagendar</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-time">11:00</div>
+                            <div class="timeline-content">
+                                <h4>João Santos</h4>
+                                <p>Consulta Inicial - Presencial</p>
+                                <div class="timeline-actions">
+                                    <button class="btn-sm">Iniciar</button>
+                                    <button class="btn-sm secondary">Reagendar</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-time">14:00</div>
+                            <div class="timeline-content">
+                                <h4>Ana Costa</h4>
+                                <p>Consulta Online - Videochamada</p>
+                                <div class="timeline-actions">
+                                    <button class="btn-sm">Iniciar Chamada</button>
+                                    <button class="btn-sm secondary">Reagendar</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Nutrition Plans Section -->
+            <section id="nutrition-section" class="dashboard-section">
+                <div class="section-header">
+                    <div class="section-title">
+                        <h2>Planos Nutricionais</h2>
+                        <p>Gerencie e acompanhe os planos alimentares dos seus pacientes</p>
+                    </div>
+                    <div class="section-actions">
+                        <button class="btn-primary">
+                            <i class="fas fa-plus"></i>
+                            Criar Plano
+                        </button>
+                    </div>
+                </div>
+
+                <div class="plans-grid">
+                    <div class="plan-card">
+                        <div class="plan-header">
+                            <h4>Plano de Emagrecimento</h4>
+                            <span class="plan-status active">Ativo</span>
+                        </div>
+                        <div class="plan-details">
+                            <p><strong>Paciente:</strong> Maria Silva</p>
+                            <p><strong>Duração:</strong> 3 meses</p>
+                            <p><strong>Objetivo:</strong> Perder 8kg</p>
+                            <p><strong>Progresso:</strong> -3kg (37%)</p>
+                        </div>
+                        <div class="plan-actions">
+                            <button class="btn btn-sm btn-primary">Editar</button>
+                            <button class="btn btn-sm btn-secondary">Duplicar</button>
+                        </div>
+                    </div>
+                    
+                    <div class="plan-card">
+                        <div class="plan-header">
+                            <h4>Plano de Ganho de Massa</h4>
+                            <span class="plan-status active">Ativo</span>
+                        </div>
+                        <div class="plan-details">
+                            <p><strong>Paciente:</strong> João Santos</p>
+                            <p><strong>Duração:</strong> 4 meses</p>
+                            <p><strong>Objetivo:</strong> Ganhar 5kg</p>
+                            <p><strong>Progresso:</strong> +1.2kg (24%)</p>
+                        </div>
+                        <div class="plan-actions">
+                            <button class="btn btn-sm btn-primary">Editar</button>
+                            <button class="btn btn-sm btn-secondary">Duplicar</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Analytics Section -->
+            <section id="analytics-section" class="dashboard-section">
+                <div class="section-header">
+                    <div class="section-title">
+                        <h2>Relatórios e Analytics</h2>
+                        <p>Acompanhe o desempenho do seu consultório</p>
+                    </div>
+                </div>
+
+                <div class="analytics-summary">
+                    <div class="summary-card">
+                        <h4>Consultas Realizadas</h4>
+                        <div class="summary-value">156</div>
+                        <div class="summary-change positive">+23% este mês</div>
+                    </div>
+                    <div class="summary-card">
+                        <h4>Taxa de Retenção</h4>
+                        <div class="summary-value">87%</div>
+                        <div class="summary-change positive">+5% este mês</div>
+                    </div>
+                    <div class="summary-card">
+                        <h4>Satisfação Média</h4>
+                        <div class="summary-value">4.8/5</div>
+                        <div class="summary-change positive">+0.3 este mês</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Messages Section -->
+            <section id="messages-section" class="dashboard-section">
+                <div class="section-header">
+                    <div class="section-title">
+                        <h2>Mensagens</h2>
+                        <p>Comunicação com pacientes</p>
+                    </div>
+                </div>
+
+                <div class="messages-container">
+                    <div class="message-item unread">
+                        <div class="message-avatar">MS</div>
+                        <div class="message-content">
+                            <div class="message-header">
+                                <strong>Maria Silva</strong>
+                                <span class="message-time">há 2 horas</span>
+                            </div>
+                            <p>Olá doutora, gostaria de saber sobre a substituição do arroz...</p>
+                        </div>
+                        <div class="message-actions">
+                            <button class="btn btn-sm btn-primary">Responder</button>
+                        </div>
+                    </div>
+                    
+                    <div class="message-item">
+                        <div class="message-avatar">JS</div>
+                        <div class="message-content">
+                            <div class="message-header">
+                                <strong>João Santos</strong>
+                                <span class="message-time">há 5 horas</span>
+                            </div>
+                            <p>Consegui seguir a dieta perfeitamente esta semana!</p>
+                        </div>
+                        <div class="message-actions">
+                            <button class="btn btn-sm btn-primary">Responder</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Settings Section -->
+            <section id="settings-section" class="dashboard-section">
+                <div class="section-header">
+                    <div class="section-title">
+                        <h2>Configurações</h2>
+                        <p>Gerencie suas preferências do sistema</p>
+                    </div>
+                </div>
+
+                <div class="settings-grid">
+                    <div class="settings-card">
+                        <h4>Perfil Profissional</h4>
+                        <form class="settings-form">
+                            <div class="form-group">
+                                <label>Nome Completo</label>
+                                <input type="text" value="Dra. Ana Silva">
+                            </div>
+                            <div class="form-group">
+                                <label>Email</label>
+                                <input type="email" value="ana@nutricionista.com">
+                            </div>
+                            <div class="form-group">
+                                <label>CRN</label>
+                                <input type="text" value="CRN-3 12345">
+                            </div>
+                            <button type="submit" class="btn btn-primary">Salvar</button>
+                        </form>
+                    </div>
+
+                    <div class="settings-card">
+                        <h4>Notificações</h4>
+                        <div class="toggle-group">
+                            <div class="toggle-item">
+                                <label>Email de agendamentos</label>
+                                <input type="checkbox" checked>
+                            </div>
+                            <div class="toggle-item">
+                                <label>SMS de lembretes</label>
+                                <input type="checkbox">
+                            </div>
+                            <div class="toggle-item">
+                                <label>Relatórios semanais</label>
+                                <input type="checkbox" checked>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    <!-- Modals -->
+    <!-- Patient Modal -->
+    <div id="patientModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Adicionar Novo Paciente</h3>
+                <span class="close" onclick="closeModal(document.getElementById('patientModal'))">&times;</span>
+            </div>
+            <form id="patientForm" class="patient-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="name">Nome Completo</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="phone">Telefone</label>
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="birthDate">Data de Nascimento</label>
+                        <input type="date" id="birthDate" name="birthDate" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="gender">Gênero</label>
+                        <select id="gender" name="gender" required>
+                            <option value="">Selecione...</option>
+                            <option value="masculino">Masculino</option>
+                            <option value="feminino">Feminino</option>
+                            <option value="outro">Outro</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="weight">Peso (kg)</label>
+                        <input type="number" id="weight" name="weight" step="0.1" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="height">Altura (cm)</label>
+                        <input type="number" id="height" name="height" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="objective">Objetivo</label>
+                        <select id="objective" name="objective" required>
+                            <option value="">Selecione...</option>
+                            <option value="emagrecimento">Emagrecimento</option>
+                            <option value="ganho-massa">Ganho de Massa</option>
+                            <option value="manutencao">Manutenção</option>
+                            <option value="saude">Saúde Geral</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="restrictions">Restrições Alimentares</label>
+                    <textarea id="restrictions" name="restrictions" rows="3"></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" onclick="closeModal(document.getElementById('patientModal'))">Cancelar</button>
+                    <button type="submit" class="btn-primary">Salvar Paciente</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Nutrition Plan Modal -->
+    <div id="nutritionModal" class="modal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h3>Criar Plano Nutricional</h3>
+                <span class="close" onclick="closeModal(document.getElementById('nutritionModal'))">&times;</span>
+            </div>
+            <form id="nutritionForm" class="nutrition-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="planPatient">Paciente</label>
+                        <select id="planPatient" name="planPatient" required>
+                            <option value="">Selecione o paciente...</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="planType">Tipo de Plano</label>
+                        <select id="planType" name="planType" required>
+                            <option value="">Selecione...</option>
+                            <option value="emagrecimento">Emagrecimento</option>
+                            <option value="ganho-massa">Ganho de Massa</option>
+                            <option value="manutencao">Manutenção</option>
+                            <option value="vegetariano">Vegetariano</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="calories">Calorias Diárias</label>
+                        <input type="number" id="calories" name="calories" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="meals">Número de Refeições</label>
+                        <select id="meals" name="meals" required>
+                            <option value="4">4 refeições</option>
+                            <option value="5">5 refeições</option>
+                            <option value="6">6 refeições</option>
+                            <option value="7">7 refeições</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="planNotes">Observações</label>
+                    <textarea id="planNotes" name="planNotes" rows="4" placeholder="Instruções especiais, restrições, etc."></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" onclick="closeModal(document.getElementById('nutritionModal'))">Cancelar</button>
+                    <button type="submit" class="btn-primary">Criar Plano</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Transaction Modal -->
+    <div id="transactionModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Nova Transação</h3>
+                <span class="close" onclick="closeModal(document.getElementById('transactionModal'))">&times;</span>
+            </div>
+            <form id="transactionForm" class="transaction-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="transactionType">Tipo</label>
+                        <select id="transactionType" name="transactionType" required>
+                            <option value="">Selecione...</option>
+                            <option value="receita">Receita</option>
+                            <option value="despesa">Despesa</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="transactionAmount">Valor (R$)</label>
+                        <input type="number" id="transactionAmount" name="transactionAmount" step="0.01" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="transactionCategory">Categoria</label>
+                        <select id="transactionCategory" name="transactionCategory" required>
+                            <option value="">Selecione...</option>
+                            <option value="consulta">Consulta</option>
+                            <option value="plano">Plano Nutricional</option>
+                            <option value="aluguel">Aluguel</option>
+                            <option value="equipamentos">Equipamentos</option>
+                            <option value="marketing">Marketing</option>
+                            <option value="outros">Outros</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="transactionDate">Data</label>
+                        <input type="date" id="transactionDate" name="transactionDate" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="transactionDescription">Descrição</label>
+                    <input type="text" id="transactionDescription" name="transactionDescription" required>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" onclick="closeModal(document.getElementById('transactionModal'))">Cancelar</button>
+                    <button type="submit" class="btn-primary">Salvar Transação</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="dashboard-styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="backup-system.js"></script>
+    <script src="reminder-system-simple.js"></script>
+    <script src="dashboard-script-clean.js"></script>
+</body>
+</html>
