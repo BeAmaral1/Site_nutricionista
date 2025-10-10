@@ -1,9 +1,10 @@
-// Client Area JavaScript
+// Client Area JavaScript - Enhanced Dashboard
 class ClientAreaManager {
     constructor() {
         this.currentUser = null;
-        this.currentTab = 'overview';
         this.charts = {};
+        this.waterIntake = 6; // glasses consumed
+        this.dailyWaterGoal = 10;
         
         this.init();
     }
@@ -12,6 +13,7 @@ class ClientAreaManager {
         this.setupEventListeners();
         this.checkAuthStatus();
         this.initializeTheme();
+        this.initializeProgressCircles();
     }
     
     setupEventListeners() {
@@ -19,7 +21,6 @@ class ClientAreaManager {
         document.getElementById('loginForm').addEventListener('submit', (e) => this.handleLogin(e));
         document.getElementById('registerForm').addEventListener('submit', (e) => this.handleRegister(e));
         document.getElementById('forgotForm').addEventListener('submit', (e) => this.handleForgotPassword(e));
-        document.getElementById('profileForm').addEventListener('submit', (e) => this.handleProfileUpdate(e));
         
         // Theme toggle
         document.getElementById('themeToggle').addEventListener('click', () => this.toggleTheme());
@@ -37,6 +38,15 @@ class ClientAreaManager {
         const savedTheme = localStorage.getItem('clientTheme') || 'light';
         document.documentElement.setAttribute('data-theme', savedTheme);
         this.updateThemeIcon(savedTheme);
+    }
+    
+    initializeProgressCircles() {
+        // Initialize progress circles with CSS custom properties
+        const circles = document.querySelectorAll('.progress-circle');
+        circles.forEach(circle => {
+            const progress = circle.dataset.progress || 0;
+            circle.style.setProperty('--progress', progress);
+        });
     }
     
     toggleTheme() {
@@ -407,14 +417,171 @@ function showPrivacy() {
     clientAreaManager.showNotification('Política de privacidade em desenvolvimento', 'info');
 }
 
-// Initialize
+// New Dashboard Functions
+function scheduleAppointment() {
+    showNotification('Redirecionando para agendamento...', 'info');
+    setTimeout(() => {
+        window.open('index.html#contato', '_blank');
+    }, 1000);
+}
+
+function logMeal() {
+    showNotification('Funcionalidade de registro de refeição em desenvolvimento', 'info');
+}
+
+function logWeight() {
+    const weight = prompt('Digite seu peso atual (kg):');
+    if (weight && !isNaN(weight)) {
+        showNotification(`Peso registrado: ${weight}kg`, 'success');
+        // Here you would typically save to a database
+        updateWeightProgress(weight);
+    }
+}
+
+function viewPlan() {
+    showNotification('Visualizando plano nutricional...', 'info');
+}
+
+function toggleNotifications() {
+    showNotification('Central de notificações em desenvolvimento', 'info');
+}
+
+function markMealComplete(button) {
+    const mealItem = button.closest('.meal-item');
+    mealItem.classList.add('completed');
+    button.innerHTML = '<i class="fas fa-check-circle"></i>';
+    button.disabled = true;
+    showNotification('Refeição marcada como concluída!', 'success');
+}
+
+function toggleGlass(glass) {
+    glass.classList.toggle('filled');
+    updateWaterLevel();
+}
+
+function updateWaterLevel() {
+    const filledGlasses = document.querySelectorAll('.glass.filled').length;
+    const waterLevel = document.querySelector('.water-level');
+    const percentage = (filledGlasses / 10) * 100;
+    waterLevel.style.height = `${percentage}%`;
+    
+    const waterInfo = document.querySelector('.water-info h4');
+    waterInfo.textContent = `${(filledGlasses * 0.25).toFixed(1)}L de 2.5L`;
+}
+
+function updateProgressPeriod(period) {
+    showNotification(`Atualizando dados para: ${period}`, 'info');
+    // Here you would update the chart data based on the selected period
+}
+
+function joinConsultation() {
+    showNotification('Iniciando consulta online...', 'info');
+    setTimeout(() => {
+        window.open('https://meet.google.com/new', '_blank');
+    }, 1000);
+}
+
+function rescheduleAppointment() {
+    showNotification('Redirecionando para reagendamento...', 'info');
+    setTimeout(() => {
+        window.open('index.html#contato', '_blank');
+    }, 1000);
+}
+
+function updateWeightProgress(newWeight) {
+    // Update the progress display
+    const weightProgress = document.getElementById('weightProgress');
+    if (weightProgress) {
+        weightProgress.textContent = `${newWeight}kg`;
+    }
+}
+
+function showNotification(message, type = 'info') {
+    // Create notification element
+    const notification = document.createElement('div');
+    notification.className = `notification notification-${type}`;
+    notification.innerHTML = `
+        <div class="notification-content">
+            <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'}"></i>
+            <span>${message}</span>
+        </div>
+    `;
+    
+    // Add to page
+    document.body.appendChild(notification);
+    
+    // Show notification
+    setTimeout(() => notification.classList.add('show'), 100);
+    
+    // Remove notification
+    setTimeout(() => {
+        notification.classList.remove('show');
+        setTimeout(() => notification.remove(), 300);
+    }, 3000);
+}
+
+// Initialize the client area manager
 const clientAreaManager = new ClientAreaManager();
+
+// Initialize dashboard when DOM is loaded
+document.addEventListener('DOMContentLoaded', function() {
+    // Initialize progress circles
+    const circles = document.querySelectorAll('.progress-circle');
+    circles.forEach(circle => {
+        const progress = circle.dataset.progress || 0;
+        circle.style.setProperty('--progress', progress);
+    });
+    
+    // Initialize water level
+    updateWaterLevel();
+    
+    // Initialize charts if Chart.js is available
+    if (typeof Chart !== 'undefined') {
+        initializeCharts();
+    }
+});
+
+function initializeCharts() {
+    // Progress Chart
+    const progressCtx = document.getElementById('progressChart');
+    if (progressCtx) {
+        new Chart(progressCtx, {
+            type: 'line',
+            data: {
+                labels: ['Sem 1', 'Sem 2', 'Sem 3', 'Sem 4'],
+                datasets: [{
+                    label: 'Peso (kg)',
+                    data: [70.5, 69.8, 68.9, 67.2],
+                    borderColor: '#4CAF50',
+                    backgroundColor: 'rgba(76, 175, 80, 0.1)',
+                    tension: 0.4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: false,
+                        min: 65,
+                        max: 72
+                    }
+                }
+            }
+        });
+    }
+}
 
 // Close modals when clicking outside
 window.onclick = function(event) {
     if (event.target.classList.contains('modal')) {
         event.target.style.display = 'none';
     }
-}
+};
 
 console.log('🔐 Sistema de Área do Cliente inicializado!');

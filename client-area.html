@@ -26,13 +26,31 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 <body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="top-bar-container">
+            <div class="top-bar-left">
+                <span><i class="fas fa-phone"></i> (11) 99999-9999</span>
+                <span><i class="fas fa-envelope"></i> contato@nutrivida.com</span>
+            </div>
+            <div class="top-bar-right">
+                <div class="social-links">
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                    <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                </div>
+                <span class="top-bar-text">Área Exclusiva do Cliente</span>
+            </div>
+        </div>
+    </div>
+
     <!-- Header -->
     <header class="header">
         <nav class="navbar">
             <div class="nav-container">
                 <div class="logo">
-                    <i class="fas fa-leaf"></i>
-                    <span>Dra. Ana Silva</span>
+                    <i class="fas fa-apple-alt"></i>
+                    <span>NutriVida</span>
                 </div>
                 <div class="nav-actions">
                     <a href="index.html" class="btn-back">
@@ -201,228 +219,277 @@
                 <!-- Welcome Header -->
                 <div class="welcome-header">
                     <div class="welcome-content">
-                        <h1>Bem-vindo(a), <span id="clientName">Cliente</span>!</h1>
-                        <p>Acompanhe seu progresso nutricional e mantenha-se no caminho certo</p>
+                        <div class="welcome-avatar">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <div class="welcome-text">
+                            <h1>Olá, <span id="clientName">Maria Silva</span>!</h1>
+                            <p>Que bom ter você aqui! Vamos acompanhar seu progresso nutricional hoje.</p>
+                            <div class="welcome-stats">
+                                <span class="stat-badge">
+                                    <i class="fas fa-fire"></i> 15 dias consecutivos
+                                </span>
+                                <span class="stat-badge">
+                                    <i class="fas fa-trophy"></i> 3 metas alcançadas
+                                </span>
+                            </div>
+                        </div>
                     </div>
                     <div class="welcome-actions">
+                        <button class="btn-notification" onclick="toggleNotifications()">
+                            <i class="fas fa-bell"></i>
+                            <span class="notification-badge">3</span>
+                        </button>
                         <button class="btn-secondary" onclick="logout()">
                             <i class="fas fa-sign-out-alt"></i> Sair
                         </button>
                     </div>
                 </div>
 
-                <!-- Quick Stats -->
-                <div class="stats-grid">
-                    <div class="stat-card">
-                        <div class="stat-icon">
-                            <i class="fas fa-calendar-check"></i>
-                        </div>
-                        <div class="stat-content">
-                            <h3 id="totalConsultations">0</h3>
-                            <p>Consultas Realizadas</p>
-                        </div>
-                    </div>
-                    
-                    <div class="stat-card">
-                        <div class="stat-icon">
-                            <i class="fas fa-weight"></i>
-                        </div>
-                        <div class="stat-content">
-                            <h3 id="weightProgress">0kg</h3>
-                            <p>Progresso de Peso</p>
-                        </div>
-                    </div>
-                    
-                    <div class="stat-card">
-                        <div class="stat-icon">
-                            <i class="fas fa-apple-alt"></i>
-                        </div>
-                        <div class="stat-content">
-                            <h3 id="activePlans">0</h3>
-                            <p>Planos Ativos</p>
-                        </div>
-                    </div>
-                    
-                    <div class="stat-card">
-                        <div class="stat-icon">
-                            <i class="fas fa-trophy"></i>
-                        </div>
-                        <div class="stat-content">
-                            <h3 id="achievedGoals">0</h3>
-                            <p>Metas Alcançadas</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Main Content Tabs -->
-                <div class="dashboard-tabs">
-                    <button class="tab-btn active" onclick="switchDashboardTab('overview')">
-                        <i class="fas fa-chart-line"></i> Visão Geral
+                <!-- Quick Actions -->
+                <div class="quick-actions">
+                    <button class="action-card" onclick="scheduleAppointment()">
+                        <i class="fas fa-calendar-plus"></i>
+                        <span>Agendar Consulta</span>
                     </button>
-                    <button class="tab-btn" onclick="switchDashboardTab('appointments')">
-                        <i class="fas fa-calendar"></i> Consultas
+                    <button class="action-card" onclick="logMeal()">
+                        <i class="fas fa-utensils"></i>
+                        <span>Registrar Refeição</span>
                     </button>
-                    <button class="tab-btn" onclick="switchDashboardTab('nutrition')">
-                        <i class="fas fa-apple-alt"></i> Plano Nutricional
+                    <button class="action-card" onclick="logWeight()">
+                        <i class="fas fa-weight"></i>
+                        <span>Registrar Peso</span>
                     </button>
-                    <button class="tab-btn" onclick="switchDashboardTab('progress')">
-                        <i class="fas fa-chart-bar"></i> Progresso
-                    </button>
-                    <button class="tab-btn" onclick="switchDashboardTab('profile')">
-                        <i class="fas fa-user"></i> Perfil
+                    <button class="action-card" onclick="viewPlan()">
+                        <i class="fas fa-apple-alt"></i>
+                        <span>Ver Plano</span>
                     </button>
                 </div>
 
-                <!-- Tab Contents -->
-                <div class="tab-content">
-                    <!-- Overview Tab -->
-                    <div id="overviewTab" class="tab-pane active">
-                        <div class="overview-grid">
-                            <div class="overview-card">
-                                <h3><i class="fas fa-calendar-alt"></i> Próxima Consulta</h3>
-                                <div class="next-appointment" id="nextAppointment">
-                                    <p>Nenhuma consulta agendada</p>
-                                    <button class="btn-primary" onclick="scheduleAppointment()">
-                                        <i class="fas fa-plus"></i> Agendar Consulta
-                                    </button>
+                <!-- Main Dashboard Grid -->
+                <div class="dashboard-grid">
+                    <!-- Progress Overview -->
+                    <div class="dashboard-card progress-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-chart-line"></i> Seu Progresso</h3>
+                            <select class="period-selector" onchange="updateProgressPeriod(this.value)">
+                                <option value="week">Esta Semana</option>
+                                <option value="month" selected>Este Mês</option>
+                                <option value="quarter">Últimos 3 Meses</option>
+                            </select>
+                        </div>
+                        <div class="progress-summary">
+                            <div class="progress-item">
+                                <div class="progress-circle" data-progress="75">
+                                    <span class="progress-value">75%</span>
+                                </div>
+                                <div class="progress-info">
+                                    <h4>Meta de Peso</h4>
+                                    <p>-3.2kg de -4.0kg</p>
                                 </div>
                             </div>
-                            
-                            <div class="overview-card">
-                                <h3><i class="fas fa-chart-line"></i> Progresso Recente</h3>
-                                <div class="progress-chart">
-                                    <canvas id="progressChart" width="400" height="200"></canvas>
+                            <div class="progress-item">
+                                <div class="progress-circle" data-progress="90">
+                                    <span class="progress-value">90%</span>
                                 </div>
-                            </div>
-                            
-                            <div class="overview-card">
-                                <h3><i class="fas fa-bell"></i> Lembretes</h3>
-                                <div class="reminders-list" id="remindersList">
-                                    <div class="reminder-item">
-                                        <i class="fas fa-water"></i>
-                                        <span>Beber 2L de água hoje</span>
-                                    </div>
-                                    <div class="reminder-item">
-                                        <i class="fas fa-utensils"></i>
-                                        <span>Seguir o plano alimentar</span>
-                                    </div>
-                                </div>
-                            </div>
-                            
-                            <div class="overview-card">
-                                <h3><i class="fas fa-star"></i> Conquistas</h3>
-                                <div class="achievements" id="achievementsList">
-                                    <div class="achievement">
-                                        <i class="fas fa-medal"></i>
-                                        <span>Primeira semana completa!</span>
-                                    </div>
+                                <div class="progress-info">
+                                    <h4>Adesão ao Plano</h4>
+                                    <p>27 de 30 dias</p>
                                 </div>
                             </div>
                         </div>
+                        <div class="chart-container">
+                            <canvas id="progressChart" width="400" height="200"></canvas>
+                        </div>
                     </div>
 
-                    <!-- Appointments Tab -->
-                    <div id="appointmentsTab" class="tab-pane">
-                        <div class="appointments-section">
-                            <div class="section-header">
-                                <h3><i class="fas fa-calendar"></i> Minhas Consultas</h3>
-                                <button class="btn-primary" onclick="scheduleAppointment()">
-                                    <i class="fas fa-plus"></i> Nova Consulta
+                    <!-- Next Appointment -->
+                    <div class="dashboard-card appointment-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-calendar-check"></i> Próxima Consulta</h3>
+                        </div>
+                        <div class="appointment-info" id="nextAppointment">
+                            <div class="appointment-date">
+                                <div class="date-display">
+                                    <span class="day">15</span>
+                                    <span class="month">DEZ</span>
+                                </div>
+                                <div class="appointment-details">
+                                    <h4>Consulta de Acompanhamento</h4>
+                                    <p><i class="fas fa-clock"></i> 14:30 - 15:30</p>
+                                    <p><i class="fas fa-video"></i> Consulta Online</p>
+                                </div>
+                            </div>
+                            <div class="appointment-actions">
+                                <button class="btn-primary btn-sm" onclick="joinConsultation()">
+                                    <i class="fas fa-video"></i> Entrar
+                                </button>
+                                <button class="btn-outline btn-sm" onclick="rescheduleAppointment()">
+                                    <i class="fas fa-edit"></i> Reagendar
                                 </button>
                             </div>
-                            
-                            <div class="appointments-list" id="appointmentsList">
-                                <!-- Appointments will be loaded here -->
-                            </div>
                         </div>
                     </div>
 
-                    <!-- Nutrition Tab -->
-                    <div id="nutritionTab" class="tab-pane">
-                        <div class="nutrition-section">
-                            <div class="section-header">
-                                <h3><i class="fas fa-apple-alt"></i> Meu Plano Nutricional</h3>
-                            </div>
-                            
-                            <div class="nutrition-plan" id="nutritionPlan">
-                                <div class="plan-card">
-                                    <h4>Plano Atual</h4>
-                                    <p>Carregando plano nutricional...</p>
-                                </div>
-                            </div>
+                    <!-- Today's Plan -->
+                    <div class="dashboard-card plan-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-apple-alt"></i> Plano de Hoje</h3>
+                            <span class="date-badge">Hoje, 10 Dez</span>
                         </div>
-                    </div>
-
-                    <!-- Progress Tab -->
-                    <div id="progressTab" class="tab-pane">
-                        <div class="progress-section">
-                            <div class="section-header">
-                                <h3><i class="fas fa-chart-bar"></i> Meu Progresso</h3>
-                            </div>
-                            
-                            <div class="progress-charts">
-                                <div class="chart-container">
-                                    <h4>Evolução do Peso</h4>
-                                    <canvas id="weightChart" width="400" height="200"></canvas>
+                        <div class="daily-plan">
+                            <div class="meal-item completed">
+                                <div class="meal-time">08:00</div>
+                                <div class="meal-content">
+                                    <h4>Café da Manhã</h4>
+                                    <p>Aveia com frutas e iogurte</p>
                                 </div>
-                                
-                                <div class="chart-container">
-                                    <h4>IMC ao Longo do Tempo</h4>
-                                    <canvas id="bmiChart" width="400" height="200"></canvas>
+                                <div class="meal-status">
+                                    <i class="fas fa-check-circle"></i>
                                 </div>
                             </div>
-                        </div>
-                    </div>
-
-                    <!-- Profile Tab -->
-                    <div id="profileTab" class="tab-pane">
-                        <div class="profile-section">
-                            <div class="section-header">
-                                <h3><i class="fas fa-user"></i> Meu Perfil</h3>
-                            </div>
-                            
-                            <form id="profileForm" class="profile-form">
-                                <div class="form-grid">
-                                    <div class="form-group">
-                                        <label for="profileName">Nome Completo</label>
-                                        <input type="text" id="profileName" name="name" class="form-input">
-                                    </div>
-                                    
-                                    <div class="form-group">
-                                        <label for="profileEmail">Email</label>
-                                        <input type="email" id="profileEmail" name="email" class="form-input">
-                                    </div>
-                                    
-                                    <div class="form-group">
-                                        <label for="profilePhone">Telefone</label>
-                                        <input type="tel" id="profilePhone" name="phone" class="form-input">
-                                    </div>
-                                    
-                                    <div class="form-group">
-                                        <label for="profileBirthDate">Data de Nascimento</label>
-                                        <input type="date" id="profileBirthDate" name="birthDate" class="form-input">
-                                    </div>
-                                    
-                                    <div class="form-group">
-                                        <label for="profileHeight">Altura (cm)</label>
-                                        <input type="number" id="profileHeight" name="height" class="form-input" min="100" max="250">
-                                    </div>
-                                    
-                                    <div class="form-group">
-                                        <label for="profileWeight">Peso Atual (kg)</label>
-                                        <input type="number" id="profileWeight" name="weight" class="form-input" min="30" max="300" step="0.1">
-                                    </div>
+                            <div class="meal-item completed">
+                                <div class="meal-time">10:00</div>
+                                <div class="meal-content">
+                                    <h4>Lanche</h4>
+                                    <p>Maçã com castanhas</p>
                                 </div>
-                                
-                                <div class="form-actions">
-                                    <button type="submit" class="btn-primary">
-                                        <i class="fas fa-save"></i> Salvar Alterações
-                                    </button>
-                                    <button type="button" class="btn-secondary" onclick="changePassword()">
-                                        <i class="fas fa-key"></i> Alterar Senha
+                                <div class="meal-status">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                            </div>
+                            <div class="meal-item current">
+                                <div class="meal-time">12:30</div>
+                                <div class="meal-content">
+                                    <h4>Almoço</h4>
+                                    <p>Salmão grelhado com legumes</p>
+                                </div>
+                                <div class="meal-status">
+                                    <button class="btn-check" onclick="markMealComplete(this)">
+                                        <i class="fas fa-circle"></i>
                                     </button>
                                 </div>
-                            </form>
+                            </div>
+                            <div class="meal-item">
+                                <div class="meal-time">15:30</div>
+                                <div class="meal-content">
+                                    <h4>Lanche</h4>
+                                    <p>Smoothie verde</p>
+                                </div>
+                                <div class="meal-status">
+                                    <button class="btn-check" onclick="markMealComplete(this)">
+                                        <i class="fas fa-circle"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Activity -->
+                    <div class="dashboard-card activity-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-history"></i> Atividade Recente</h3>
+                        </div>
+                        <div class="activity-list">
+                            <div class="activity-item">
+                                <div class="activity-icon weight">
+                                    <i class="fas fa-weight"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <h4>Peso registrado</h4>
+                                    <p>67.2kg (-0.3kg)</p>
+                                    <span class="activity-time">Hoje, 07:30</span>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-icon meal">
+                                    <i class="fas fa-utensils"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <h4>Refeição registrada</h4>
+                                    <p>Café da manhã completo</p>
+                                    <span class="activity-time">Hoje, 08:15</span>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-icon achievement">
+                                    <i class="fas fa-trophy"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <h4>Meta alcançada!</h4>
+                                    <p>15 dias consecutivos</p>
+                                    <span class="activity-time">Ontem, 23:59</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Water Intake -->
+                    <div class="dashboard-card water-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-tint"></i> Hidratação</h3>
+                        </div>
+                        <div class="water-tracker">
+                            <div class="water-goal">
+                                <div class="water-visual">
+                                    <div class="water-bottle">
+                                        <div class="water-level" style="height: 60%"></div>
+                                    </div>
+                                </div>
+                                <div class="water-info">
+                                    <h4>1.5L de 2.5L</h4>
+                                    <p>Meta diária de água</p>
+                                    <div class="water-glasses">
+                                        <span class="glass filled" onclick="toggleGlass(this)"></span>
+                                        <span class="glass filled" onclick="toggleGlass(this)"></span>
+                                        <span class="glass filled" onclick="toggleGlass(this)"></span>
+                                        <span class="glass filled" onclick="toggleGlass(this)"></span>
+                                        <span class="glass filled" onclick="toggleGlass(this)"></span>
+                                        <span class="glass filled" onclick="toggleGlass(this)"></span>
+                                        <span class="glass" onclick="toggleGlass(this)"></span>
+                                        <span class="glass" onclick="toggleGlass(this)"></span>
+                                        <span class="glass" onclick="toggleGlass(this)"></span>
+                                        <span class="glass" onclick="toggleGlass(this)"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Stats -->
+                    <div class="dashboard-card stats-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-chart-bar"></i> Estatísticas</h3>
+                        </div>
+                        <div class="stats-grid-mini">
+                            <div class="stat-mini">
+                                <i class="fas fa-calendar-check"></i>
+                                <div>
+                                    <h4>12</h4>
+                                    <p>Consultas</p>
+                                </div>
+                            </div>
+                            <div class="stat-mini">
+                                <i class="fas fa-weight"></i>
+                                <div>
+                                    <h4>-5.2kg</h4>
+                                    <p>Perdidos</p>
+                                </div>
+                            </div>
+                            <div class="stat-mini">
+                                <i class="fas fa-trophy"></i>
+                                <div>
+                                    <h4>8</h4>
+                                    <p>Conquistas</p>
+                                </div>
+                            </div>
+                            <div class="stat-mini">
+                                <i class="fas fa-fire"></i>
+                                <div>
+                                    <h4>45</h4>
+                                    <p>Sequência</p>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
